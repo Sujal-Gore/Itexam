@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HSC Class 12 IT (Code 97) — Online Exam &amp; Marks Portal</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- SheetJS for genuine .xlsx Excel export -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media print {
+      header, #exam-progress-bar, footer, #toast, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      main {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 11px !important;
+      }
+      th, td {
+        border: 1px solid #cbd5e1 !important;
+        padding: 6px !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- ==================== TOP HEADER ==================== -->
+  <header class="bg-slate-900 text-white shadow-md">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold text-sm shrink-0 shadow-sm">IT</span>
+        <div class="min-w-0">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400 truncate">HSC Class 12 &bull; Science Code 97</p>
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight truncate">Online Exam Portal (80 Marks)</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="theme-toggle" onclick="toggleTheme()" title="Toggle Light/Dark Theme"
+          class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition text-sm leading-none">
+          <span id="theme-icon">🌙</span>
+        </button>
+        <button type="button" id="admin-open-btn" onclick="openAdminModal()"
+          class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+          <span>🔒</span>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== STICKY EXAM PROGRESS BAR (EXAM VIEW ONLY) ==================== -->
+  <div id="exam-progress-bar" class="hidden sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+        <a href="#sec-q1" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 text-slate-700 dark:text-slate-200 shrink-0">Q.1</a>
+        <a href="#sec-q2" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 text-slate-700 dark:text-slate-200 shrink-0">Q.2</a>
+        <a href="#sec-q3" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 text-slate-700 dark:text-slate-200 shrink-0">Q.3</a>
+        <a href="#sec-q4" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 text-slate-700 dark:text-slate-200 shrink-0">Q.4</a>
+        <a href="#sec-q5" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 text-slate-700 dark:text-slate-200 shrink-0">Q.5</a>
+        <a href="#sec-q6" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 text-slate-700 dark:text-slate-200 shrink-0">Q.6</a>
+        <a href="#sec-q7" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 text-slate-700 dark:text-slate-200 shrink-0">Q.7</a>
+        <a href="#sec-q8" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 text-slate-700 dark:text-slate-200 shrink-0">Q.8</a>
+      </div>
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="text-xs font-semibold text-slate-600 dark:text-slate-300">
+          Objective Answered: <span id="progress-count" class="font-bold text-emerald-600 dark:text-emerald-400">0</span> / 46
+        </div>
+        <div class="w-24 h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="progress-fill" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 flex-1">
+
+    <!-- ==================== STEP 1: STUDENT JOIN SCREEN ==================== -->
+    <section id="view-register" class="max-w-lg mx-auto">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-800">
+        <div class="text-center mb-6">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+            HSC Class 12 IT (Code 97) &bull; 80 Marks
+          </span>
+          <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white mt-3">Student Exam Portal</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+            Enter your name and roll number to start the exam. Your marks will be shown privately to you after submission.
+          </p>
+        </div>
+
+        <form id="registration-form" onsubmit="startExam(event)" class="space-y-4">
+          <div>
+            <label for="reg-name" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+              Student Name <span class="text-rose-500">*</span>
+            </label>
+            <input type="text" id="reg-name" required placeholder="Enter your full name"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 dark:focus:ring-emerald-900 outline-none text-sm transition" />
+          </div>
+
+          <div>
+            <label for="reg-roll" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+              Roll Number <span class="text-rose-500">*</span>
+            </label>
+            <input type="text" id="reg-roll" required placeholder="Enter your roll number"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 dark:focus:ring-emerald-900 outline-none text-sm transition" />
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" id="start-exam-btn"
+              class="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+              Start Exam &rarr;
+            </button>
+          </div>
+        </form>
+
+        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 space-y-1">
+          <p>&bull; <strong>Objective Section (Q.1 – Q.6):</strong> 60 Marks (Auto-graded on submit)</p>
+          <p>&bull; <strong>Subjective Section (Q.7 – Q.8):</strong> 20 Marks (Model answers shown after submit; teacher-graded)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 2: EXAM PAPER ==================== -->
+    <section id="view-exam" class="hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Exam In Progress</span>
+          <h2 id="active-student-banner" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white"></h2>
+        </div>
+        <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Complete all sections and click Submit Exam at the bottom</span>
+      </div>
+
+      <!-- Questions Rendered Here -->
+      <div id="questions-container" class="space-y-8"></div>
+
+      <!-- Bottom Submit Bar -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Finished your exam?</h3>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Submit now to grade your objective answers, view model answers, and save your marks.</p>
+        </div>
+        <button type="button" id="submit-exam-btn" onclick="confirmSubmitExam()"
+          class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-sm transition">
+          Submit Exam
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STEP 3: PERSONAL RESULT SCORECARD ==================== -->
+    <section id="view-result" class="hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 dark:border-slate-800">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-5">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Personal Scorecard</span>
+              <span id="result-sync-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">Saved Locally</span>
+            </div>
+            <h2 id="res-student-name" class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1"></h2>
+            <p id="res-student-meta" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5"></p>
+          </div>
+          <div class="text-left sm:text-right bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 px-5 py-3 rounded-2xl">
+            <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Objective Score</p>
+            <p id="res-obj-score" class="text-3xl font-extrabold text-emerald-700 dark:text-emerald-300">0 / 60</p>
+            <p id="res-pct-grade" class="text-xs font-bold text-emerald-800 dark:text-emerald-200 mt-0.5">0% &bull; Grade F</p>
+          </div>
+        </div>
+
+        <!-- Section-wise Breakdown -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 my-6">
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Q.1 (/10)</p>
+            <p id="res-q1" class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">0</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Q.2 (/10)</p>
+            <p id="res-q2" class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">0</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Q.3 (/10)</p>
+            <p id="res-q3" class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">0</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Q.4 (/20)</p>
+            <p id="res-q4" class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">0</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Q.5 (/6)</p>
+            <p id="res-q5" class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">0</p>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-center">
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-semibold">Q.6 (/4)</p>
+            <p id="res-q6" class="text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">0</p>
+          </div>
+          <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-center col-span-2 sm:col-span-2 lg:col-span-1">
+            <p class="text-xs text-amber-700 dark:text-amber-300 font-semibold">Q.7 &amp; Q.8</p>
+            <p id="res-subj-count" class="text-sm font-extrabold text-amber-800 dark:text-amber-200 mt-1">Pending</p>
+          </div>
+        </div>
+
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-6">
+          Note: Objective marks (out of 60) are auto-graded. Q.7 (Brief Answers — 10 Marks) and Q.8 (Programs — 10 Marks) will be graded by your teacher. You can review all correct answers and model code below.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 no-print">
+          <button type="button" onclick="toggleReviewAnswers()"
+            class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm transition">
+            Review Answers &amp; Model Key
+          </button>
+          <button type="button" onclick="window.print()"
+            class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition">
+            Print My Scorecard
+          </button>
+          <button type="button" onclick="resetForNewStudent()"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-sm transition">
+            New Student / Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Toggleable Detailed Answer Review (Objective + Q.7/Q.8 Model Answers) -->
+      <div id="review-answers-panel" class="hidden space-y-6">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800 space-y-4">
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3">Objective Answer Review (Q.1 – Q.6)</h3>
+          <div id="review-answers-list" class="space-y-2.5 text-sm"></div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-slate-200 dark:border-slate-800 space-y-4">
+          <h3 class="text-lg font-extrabold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-800 pb-3">Q.7 &amp; Q.8 Model Answers &amp; Programs</h3>
+          <div id="review-subjective-list" class="space-y-4 text-sm"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OWNER / ADMIN DASHBOARD (LOCKED BY DEFAULT) ==================== -->
+    <section id="view-admin" class="hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Owner / Teacher Panel</span>
+          <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Admin Marks Dashboard</h2>
+        </div>
+        <button type="button" onclick="logoutAdmin()"
+          class="self-start sm:self-center px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm shadow-sm transition no-print">
+          🔒 Lock / Logout Admin
+        </button>
+      </div>
+
+      <!-- Local Fallback Reminder Banner -->
+      <div id="admin-local-banner" class="hidden p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm text-amber-800 dark:text-amber-200 no-print">
+        <strong>Local Mode Active:</strong> No Google Sheets Web App URL is configured yet. You are viewing records stored on this browser only. Expand <strong>Google Sheets Cloud Setup &amp; Apps Script Code</strong> below to connect your Google Drive.
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Joined</p>
+          <p id="kpi-joined" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">0</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Submitted</p>
+          <p id="kpi-submitted" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">0</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Average Score</p>
+          <p id="kpi-avg" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">0 / 80</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Highest Score</p>
+          <p id="kpi-highest" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">0 / 80</p>
+        </div>
+      </div>
+
+      <!-- Actions, Search, Filter & Table -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button type="button" onclick="refreshAdminData()" class="px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition">
+            ↻ Refresh Data
+          </button>
+          <button type="button" onclick="exportAdminExcel()" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition">
+            Download Excel (.xlsx)
+          </button>
+          <button type="button" onclick="exportAdminCSV()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs sm:text-sm shadow-sm transition">
+            Download CSV (.csv)
+          </button>
+          <button type="button" onclick="copyAdminTSV()" class="px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition">
+            Copy for Google Sheets
+          </button>
+          <button type="button" onclick="window.print()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 font-semibold text-xs sm:text-sm transition">
+            Print / Save PDF
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 no-print">
+          <input type="text" id="admin-search" oninput="renderAdminTable()" placeholder="Search by Student Name or Roll No..."
+            class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:border-emerald-600 outline-none text-sm" />
+          <select id="admin-status-filter" onchange="renderAdminTable()"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm outline-none focus:border-emerald-600">
+            <option value="ALL">All Statuses</option>
+            <option value="Submitted">Submitted Only</option>
+            <option value="Joined / In Progress">Joined / In Progress</option>
+          </select>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-[11px] uppercase tracking-wider">
+                <th class="py-3 px-3 font-bold">Roll No.</th>
+                <th class="py-3 px-3 font-bold">Student Name</th>
+                <th class="py-3 px-3 font-bold">Status</th>
+                <th class="py-3 px-3 font-bold text-center">Objective (/60)</th>
+                <th class="py-3 px-3 font-bold text-center">Subjective (/20)</th>
+                <th class="py-3 px-3 font-bold text-center">Total (/80)</th>
+                <th class="py-3 px-3 font-bold text-center">%</th>
+                <th class="py-3 px-3 font-bold text-center">Grade</th>
+                <th class="py-3 px-3 font-bold">Timestamp</th>
+                <th class="py-3 px-3 font-bold text-right no-print">Action</th>
+              </tr>
+            </thead>
+            <tbody id="admin-table-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Collapsible Google Sheets Cloud Setup & Script Panel -->
+      <details class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm no-print">
+        <summary class="p-5 cursor-pointer font-bold text-sm sm:text-base text-slate-900 dark:text-white flex items-center justify-between">
+          <span>☁️ Google Sheets Cloud Setup &amp; Apps Script Code</span>
+          <span class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Click to expand</span>
+        </summary>
+        <div class="px-5 pb-6 pt-2 border-t border-slate-100 dark:border-slate-800 space-y-4">
+          <div class="space-y-2">
+            <label for="admin-sheet-url" class="block text-sm font-semibold text-slate-700 dark:text-slate-200">
+              Google Apps Script Web App URL (Test / Override)
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="url" id="admin-sheet-url" placeholder="https://script.google.com/macros/s/.../exec"
+                class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm outline-none focus:border-emerald-600" />
+              <button type="button" onclick="saveAdminSheetUrl()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition shrink-0">
+                Save URL
+              </button>
+              <button type="button" onclick="sendTestRow()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm transition shrink-0">
+                Send Test Row
+              </button>
+            </div>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+              For permanent deployment on GitHub Pages, paste your Web App URL into <code class="font-mono bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">const DEFAULT_GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbxmnzlOKu8Q6OoJJ24Ic0nnMd6pP7-u0PVrg9Lk0v6LHscaF8w2pri-WC1XQdrFo8II/exec";</code> at the top of the script.
+            </p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-bold text-slate-900 dark:text-white">Google Apps Script (Paste into Code.gs)</h4>
+              <button type="button" onclick="copyAppsScript()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">
+                Copy Apps Script Code
+              </button>
+            </div>
+            <pre id="apps-script-code" class="p-4 rounded-xl bg-slate-900 text-emerald-300 text-xs font-mono overflow-x-auto leading-relaxed border border-slate-700">const ADMIN_KEY = "sujal123";
+
+function doPost(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var headers = [
+    "Timestamp", "Roll No", "Student Name", "Status",
+    "Objective /60", "Subjective /20", "Total /80", "Percentage", "Grade"
+  ];
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(headers);
+    sheet.getRange(1, 1, 1, headers.length).setFontWeight("bold");
+  }
+  var p = e.parameter;
+  var rowData = [
+    p.Timestamp || new Date().toLocaleString(),
+    p.RollNo || "",
+    p.StudentName || "",
+    p.Status || "Joined / In Progress",
+    Number(p.Objective) || 0,
+    Number(p.Subjective) || 0,
+    Number(p.Total) || 0,
+    p.Percentage || "0%",
+    p.Grade || "-"
+  ];
+
+  // Update existing row by Roll No + Student Name if present
+  if (sheet.getLastRow() > 1) {
+    var data = sheet.getDataRange().getValues();
+    for (var i = data.length - 1; i >= 1; i--) {
+      if (String(data[i][1]).trim() === String(p.RollNo).trim() &&
+          String(data[i][2]).trim().toLowerCase() === String(p.StudentName).trim().toLowerCase()) {
+        sheet.getRange(i + 1, 1, 1, rowData.length).setValues([rowData]);
+        return ContentService.createTextOutput(JSON.stringify({ ok: true, updated: true }))
+          .setMimeType(ContentService.MimeType.JSON);
+      }
+    }
+  }
+
+  sheet.appendRow(rowData);
+  return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doGet(e) {
+  var key = (e && e.parameter && e.parameter.key) ? String(e.parameter.key) : "";
+  if (key !== ADMIN_KEY) {
+    return ContentService.createTextOutput(JSON.stringify({ ok: false, error: "Invalid Admin Key" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+  var values = sheet.getDataRange().getValues();
+  var rows = [];
+  for (var i = 1; i < values.length; i++) {
+    var r = values[i];
+    rows.push({
+      timestamp: String(r[0] || ""),
+      rollNo: String(r[1] || ""),
+      studentName: String(r[2] || ""),
+      status: String(r[3] || ""),
+      objective: Number(r[4]) || 0,
+      subjective: Number(r[5]) || 0,
+      total: Number(r[6]) || 0,
+      percentage: String(r[7] || "0%"),
+      grade: String(r[8] || "-")
+    });
+  }
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, rows: rows.reverse() }))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+          </div>
+        </div>
+      </details>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-auto py-4 text-center text-xs text-slate-400 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+    HSC Class 12 Information Technology (Science Code 97) &bull; Online Exam &amp; Marks Portal
+  </footer>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 text-sm font-medium"></div>
+
+  <!-- ==================== ADMIN LOGIN MODAL ==================== -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 dark:border-slate-700">
+      <div class="flex items-center justify-between mb-2">
+        <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">🔒 Owner / Admin Login</h3>
+        <button type="button" onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold">&times;</button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-4">
+        Enter your Admin Key to view all student records, edit subjective marks, and export Excel sheets.
+      </p>
+      <form onsubmit="verifyAdminLogin(event)" class="space-y-4">
+        <div>
+          <label for="admin-key-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">Admin Key</label>
+          <input type="password" id="admin-key-input" required placeholder="Enter Admin Key"
+            class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm outline-none focus:border-emerald-600" />
+        </div>
+        <p id="admin-login-error" class="hidden text-xs font-semibold text-rose-600 dark:text-rose-400"></p>
+        <div class="flex justify-end gap-2.5">
+          <button type="button" onclick="closeAdminModal()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm">Cancel</button>
+          <button type="submit" id="admin-login-submit" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm">Unlock Dashboard</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== EDIT SUBJECTIVE MARKS MODAL (ADMIN) ==================== -->
+  <div id="edit-subj-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 dark:border-slate-700">
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white">Edit Subjective Marks (Q.7 &amp; Q.8)</h3>
+      <p id="edit-subj-student-label" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1"></p>
+      <div class="mt-4">
+        <label for="edit-subj-input" class="block text-sm font-semibold text-slate-700 dark:text-slate-200 mb-1.5">Subjective Marks (0 to 20)</label>
+        <input type="number" id="edit-subj-input" min="0" max="20"
+          class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 text-sm outline-none focus:border-emerald-600" />
+      </div>
+      <div class="mt-6 flex justify-end gap-3">
+        <button type="button" onclick="closeEditSubjModal()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm">Cancel</button>
+        <button type="button" onclick="saveEditedSubjective()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm">Save Marks</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CONFIRMATION MODAL ==================== -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200 dark:border-slate-700">
+      <h3 id="confirm-title" class="text-lg font-bold text-slate-900 dark:text-white">Confirm</h3>
+      <p id="confirm-message" class="text-sm text-slate-600 dark:text-slate-300 mt-2"></p>
+      <div class="mt-6 flex justify-end gap-3">
+        <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm">Cancel</button>
+        <button type="button" id="confirm-ok-btn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm">Yes, Proceed</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // =========================================================================
+    // 0. CONFIGURATION (PASTE YOUR GOOGLE APPS SCRIPT /exec URL BEFORE DEPLOYING)
+    // =========================================================================
+    const DEFAULT_GOOGLE_SHEET_URL = "";
+    const LOCAL_ADMIN_KEY = "sujal123";
+
+    const LOCAL_RECORDS_KEY = 'hsc_it_portal_records_v4';
+    const SAVED_URL_KEY = 'hsc_it_portal_sheet_url_v4';
+    const THEME_KEY = 'hsc_it_portal_theme_v4';
+
+    // =========================================================================
+    // 1. COMPLETE 80-MARK QUESTION BANK
+    // =========================================================================
+    const Q1_DATA = [
+      { id: 'q1_1', text: 'The _____ tag is used to create a client-side image map in HTML5.', accept: ['<map>', 'map'], display: '<map>' },
+      { id: 'q1_2', text: 'An external style sheet must be saved with the _____ file extension.', accept: ['.css', 'css'], display: '.css' },
+      { id: 'q1_3', text: 'The _____ property of the CSS positioning model keeps an element fixed at the same place even when the page is scrolled.', accept: ['fixed'], display: 'fixed' },
+      { id: 'q1_4', text: 'An _____ helps to find out what could be done to improve website ranking on search engines.', accept: ['seo audit'], display: 'SEO Audit' },
+      { id: 'q1_5', text: 'Meta Description should ideally be between 70 and _____ characters.', accept: ['160'], display: '160' },
+      { id: 'q1_6', text: 'JavaScript is an _____ scripting language executed on the client side.', accept: ['interpreted'], display: 'interpreted' },
+      { id: 'q1_7', text: 'The _____ property of the JavaScript String object returns the total number of characters in a string.', accept: ['length'], display: 'length' },
+      { id: 'q1_8', text: 'The _____ statement is used to jump out of a loop immediately in JavaScript.', accept: ['break'], display: 'break' },
+      { id: 'q1_9', text: 'IoT helps to _____ human efforts by automating everyday physical devices.', accept: ['minimize', 'reduce'], display: 'minimize (or reduce)' },
+      { id: 'q1_10', text: 'PHP files are saved with the _____ extension on the server.', accept: ['.php', 'php'], display: '.php' }
+    ];
+
+    const Q2_DATA = [
+      { id: 'q2_1', text: 'The <ol> tag defines an unordered (bulleted) list in HTML5.', answer: 'False' },
+      { id: 'q2_2', text: 'The controls attribute of the <audio> tag adds play, pause, and volume buttons.', answer: 'True' },
+      { id: 'q2_3', text: 'Inline CSS has the highest priority among all three types of style sheets.', answer: 'True' },
+      { id: 'q2_4', text: 'Black Hat SEO techniques are approved by search engines for long-term organic ranking.', answer: 'False' },
+      { id: 'q2_5', text: 'Keyword stuffing involves overloading a webpage with keywords to manipulate site ranking.', answer: 'True' },
+      { id: 'q2_6', text: 'JavaScript is a case-sensitive scripting language.', answer: 'True' },
+      { id: 'q2_7', text: 'The alert() method of the window object displays a dialog box with OK and Cancel buttons.', answer: 'False' },
+      { id: 'q2_8', text: 'SaaS stands for Software as a Service in Cloud Computing.', answer: 'True' },
+      { id: 'q2_9', text: 'In PHP, variable names are not case-sensitive.', answer: 'False' },
+      { id: 'q2_10', text: 'In B2C E-Commerce, businesses sell products or services directly to individual consumers.', answer: 'True' }
+    ];
+
+    const Q3_DATA = [
+      { id: 'q3_1', text: 'Which character is used to define an id selector in CSS?', options: { a: '.', b: '#', c: '@', d: '*' }, answer: 'b' },
+      { id: 'q3_2', text: 'Which attribute of the <input> tag specifies a short hint describing the expected value of an input field?', options: { a: 'required', b: 'autofocus', c: 'placeholder', d: 'pattern' }, answer: 'c' },
+      { id: 'q3_3', text: 'The default range of the HTML5 <input type="range"> control is _____.', options: { a: '0 to 50', b: '0 to 100', c: '1 to 100', d: '10 to 100' }, answer: 'b' },
+      { id: 'q3_4', text: 'Which of the following is used to optimize a webpage by placing relevant keywords inside the <title> and heading tags?', options: { a: 'Off-Page SEO', b: 'On-Page SEO', c: 'Technical SEO', d: 'Local SEO' }, answer: 'b' },
+      { id: 'q3_5', text: 'Which keyword is used to declare variables in JavaScript?', options: { a: 'dim', b: 'int', c: 'var', d: 'string' }, answer: 'c' },
+      { id: 'q3_6', text: 'Which method of the JavaScript String object removes whitespace from both ends of a string?', options: { a: 'slice()', b: 'trim()', c: 'charAt()', d: 'concat()' }, answer: 'b' },
+      { id: 'q3_7', text: 'Which method of the JavaScript Date object sets the day of the month (1-31)?', options: { a: 'setDate()', b: 'setDay()', c: 'setTime()', d: 'setHours()' }, answer: 'a' },
+      { id: 'q3_8', text: '_____ is the next generation of wireless communication offering ultra-low latency and high data speeds.', options: { a: '2G', b: '3G', c: '4G', d: '5G' }, answer: 'd' },
+      { id: 'q3_9', text: 'Which PHP superglobal array is used to collect form data sent with method="post"?', options: { a: '$POST', b: '$_POST', c: '$_GET', d: '$_REQUEST_POST' }, answer: 'b' },
+      { id: 'q3_10', text: 'Invoice and payment are included in the _____ phase of the E-Commerce Trade Cycle.', options: { a: 'Presale', b: 'Execution', c: 'Settlement', d: 'After-Sales' }, answer: 'c' }
+    ];
+
+    const Q4_DATA = [
+      { id: 'q4_1', text: 'Following are the valid values of the CSS display property:', options: { a: 'middle', b: 'inline', c: 'block', d: 'top', e: 'center' }, answers: ['b', 'c'] },
+      { id: 'q4_2', text: 'Image maps in HTML5 are of two types: _____ and _____.', options: { a: 'client-side', b: 'host-side', c: 'server-side', d: 'main-side', e: 'user-side' }, answers: ['a', 'c'] },
+      { id: 'q4_3', text: 'Following are the valid attributes of the <iframe> tag:', options: { a: 'loop', b: 'href', c: 'src', d: 'srcdoc', e: 'alt' }, answers: ['c', 'd'] },
+      { id: 'q4_4', text: 'Widely used free SEO Audit tools are _____ and _____.', options: { a: 'SEOptimer', b: 'SEO Auditor', c: 'Seomator', d: 'SEO Ranker', e: 'WebOptimizer' }, answers: ['a', 'c'] },
+      { id: 'q4_5', text: 'White Hat SEO strategies include _____ and _____.', options: { a: 'Relevant Content', b: 'Invisible Text', c: 'Stuffed Keywords', d: 'Complete Meta Tags', e: 'Duplicate Content' }, answers: ['a', 'd'] },
+      { id: 'q4_6', text: 'Following are the valid properties of the JavaScript Number object:', options: { a: 'MIN_VALUE', b: 'MAX_VALUE', c: 'LOW_VALUE', d: 'HIGH_VALUE', e: 'sqrt()' }, answers: ['a', 'b'] },
+      { id: 'q4_7', text: 'Following are the valid properties of the JavaScript document object:', options: { a: 'URL', b: 'title', c: 'status', d: 'alert', e: 'prompt' }, answers: ['a', 'b'] },
+      { id: 'q4_8', text: 'Examples of Infrastructure as a Service (IaaS) in Cloud Computing are _____ and _____.', options: { a: 'Amazon Web Services (EC2)', b: 'Microsoft Azure VM', c: 'Google Workspace', d: 'GitHub', e: 'Dropbox' }, answers: ['a', 'b'] },
+      { id: 'q4_9', text: 'Following are valid compound data types in PHP:', options: { a: 'Integer', b: 'Array', c: 'Object', d: 'Boolean', e: 'Float' }, answers: ['b', 'c'] },
+      { id: 'q4_10', text: '_____ has limits on the amount of information to send, whereas _____ has no limits on the amount of information to send in form handling.', options: { a: 'ACTION', b: 'VALUE', c: 'GET', d: 'POST', e: 'FORM' }, answers: ['c', 'd'] }
+    ];
+
+    const Q5_DATA = [
+      { id: 'q5_1', text: 'Valid attributes of the <area> tag used in client-side image mapping are _____, _____ and _____.', options: { a: 'href', b: 'src', c: 'coords', d: 'shape', e: 'usemap', f: 'controls' }, answers: ['a', 'c', 'd'] },
+      { id: 'q5_2', text: 'Following are valid built-in objects in JavaScript:', options: { a: 'Math', b: 'Date', c: 'Inheritance', d: 'Array', e: 'Loop', f: 'Class' }, answers: ['a', 'b', 'd'] }
+    ];
+
+    const Q6_OPTIONS = [
+      { key: 'a', label: '(a) Server-side database query' },
+      { key: 'b', label: '(b) Creates a bulleted list' },
+      { key: 'c', label: '(c) Digital certificate verifying authenticity' },
+      { key: 'd', label: '(d) Optimization of webpage content and HTML tags' },
+      { key: 'e', label: '(e) Converts a string into an integer in JavaScript' }
+    ];
+
+    const Q6_DATA = [
+      { id: 'q6_1', colA: '<ul>', answer: 'b' },
+      { id: 'q6_2', colA: 'On-Page SEO', answer: 'd' },
+      { id: 'q6_3', colA: 'parseInt()', answer: 'e' },
+      { id: 'q6_4', colA: 'Digital Signature', answer: 'c' }
+    ];
+
+    const Q7_DATA = [
+      {
+        id: 'q7_1',
+        q: 'Explain the three types of CSS (Inline, Internal, and External) with suitable syntax.',
+        model: '• Inline CSS: Applied directly inside an individual HTML element using the style attribute.\n  Syntax: <p style="color: blue;">Hello</p>\n• Internal (Embedded) CSS: Written inside the <style> tag within <head> to style a single webpage.\n  Syntax: <style> h1 { color: red; } </style>\n• External CSS: Written in a separate .css file and linked using the <link> tag.\n  Syntax: <link rel="stylesheet" type="text/css" href="style.css">'
+      },
+      {
+        id: 'q7_2',
+        q: 'Define Search Engine Optimization (SEO). Differentiate between White Hat SEO and Black Hat SEO.',
+        model: 'SEO: Technique used for designing and developing a website to rank high in search engine results and increase organic visitors.\n• White Hat SEO: Ethical techniques approved by search engines (relevant content, clean links, proper meta tags).\n• Black Hat SEO: Unethical techniques violating guidelines (duplicate content, invisible text, keyword stuffing).'
+      },
+      {
+        id: 'q7_3',
+        q: 'State any four features of JavaScript.',
+        model: '1. Lightweight, interpreted scripting language requiring no special software.\n2. Object-oriented, event-based, and case-sensitive.\n3. Platform-independent; runs on any JavaScript-enabled browser.\n4. Performs client-side form validation, saving server load and user time.'
+      },
+      {
+        id: 'q7_4',
+        q: 'What is Cloud Computing? Explain its three primary service models (IaaS, PaaS, SaaS).',
+        model: 'Cloud Computing: On-demand network access to a shared pool of computing resources (servers, storage, networks, apps) over the Internet.\n• IaaS (Infrastructure as a Service): Virtual servers, storage, networking (e.g., AWS EC2, Azure VM).\n• PaaS (Platform as a Service): Cloud platform with tools to develop, test, and host apps.\n• SaaS (Software as a Service): Ready-to-use software via browser (e.g., Google Workspace, GitHub, Dropbox).'
+      },
+      {
+        id: 'q7_5',
+        q: 'Give any four real-world applications of Internet of Things (IoT).',
+        model: '1. Smart Lighting: Controls room illumination automatically based on daylight.\n2. Smart Thermostats: Monitors, schedules, and remotely controls home temperature.\n3. Smart Security Cameras & Locks: Identifies persons, raises alerts, unlocks via face/password.\n4. Smart Traffic Signals: Automatically adjusts signal timing to keep traffic moving smoothly.'
+      },
+      {
+        id: 'q7_6',
+        q: 'State any four rules for declaring variables in PHP.',
+        model: '1. Must start with the $ sign (e.g., $name).\n2. Must begin with a letter or underscore (_), never with a number.\n3. Can contain only alphanumeric characters and underscores (A-Z, a-z, 0-9, _).\n4. Variable names are case-sensitive ($age and $AGE differ) and cannot contain spaces.'
+      },
+      {
+        id: 'q7_7',
+        q: 'Explain the four phases of the E-Commerce Trade Cycle.',
+        model: '1. Presale: Customer searches for suppliers and negotiates product terms/prices.\n2. Execution: Customer places the order and supplier delivers goods or services.\n3. Settlement: Consists of invoicing and making the final payment.\n4. After-Sales: Includes warranty, maintenance, customer support, and feedback.'
+      },
+      {
+        id: 'q7_8',
+        q: 'What is Encryption? Explain its role as a security measure in E-Commerce.',
+        model: 'Encryption: Process of converting readable plain text into unreadable cipher text so unauthorized users cannot read it (Symmetric & Asymmetric).\nRole in E-Commerce: Protects confidential customer data such as credit card numbers, passwords, and payment transactions from theft or tampering.'
+      }
+    ];
+
+    const Q8_A_DATA = [
+      {
+        id: 'q8_a1',
+        title: '(A) 1. Student Registration Form (HTML5 + Internal CSS)',
+        q: 'Design a web page in HTML5 with CSS to accept student registration details: Student Name, Email ID, Date of Birth, Gender (radio buttons), Stream (dropdown), and Submit button. Apply light background color and center-align heading using Internal CSS.',
+        code: '<!DOCTYPE html>\n<html>\n<head>\n  <title>Student Registration Form</title>\n  <style>\n    body { background-color: #f1f5f9; font-family: Arial; }\n    h1 { text-align: center; color: #1d4ed8; }\n    form { background-color: white; border: 2px solid #1d4ed8; padding: 18px; width: 380px; margin: auto; }\n  </style>\n</head>\n<body>\n  <h1>Student Registration Form</h1>\n  <form name="regForm">\n    Student Name: <input type="text" name="sname" required><br><br>\n    Email ID: <input type="email" name="email" required><br><br>\n    Date of Birth: <input type="date" name="dob" required><br><br>\n    Gender:\n    <input type="radio" name="g" value="Male"> Male\n    <input type="radio" name="g" value="Female"> Female<br><br>\n    Stream:\n    <select name="stream">\n      <option value="Science">Science</option>\n      <option value="Commerce">Commerce</option>\n      <option value="Arts">Arts</option>\n    </select><br><br>\n    <input type="submit" value="Submit">\n  </form>\n</body>\n</html>'
+      },
+      {
+        id: 'q8_a2',
+        title: '(A) 2. Maharashtra Tourism & Local Delicacies (HTML5 + CSS)',
+        q: 'Write HTML5 code using CSS to display an ordered list of three famous tourist places in Maharashtra and an unordered list of three local delicacies, divided into Left and Right sections.',
+        code: '<!DOCTYPE html>\n<html>\n<head>\n  <title>Maharashtra Tourism & Delicacies</title>\n  <style>\n    body { font-family: Arial; background-color: #f8fafc; }\n    h1 { text-align: center; color: #0f172a; }\n    .left { float: left; width: 45%; background-color: #fef3c7; padding: 14px; border: 2px solid #1d4ed8; }\n    .right { float: right; width: 45%; background-color: #dbeafe; padding: 14px; border: 2px solid #b45309; }\n  </style>\n</head>\n<body>\n  <h1>Explore Maharashtra</h1>\n  <div class="left">\n    <h2>Famous Tourist Places</h2>\n    <ol>\n      <li>Ajanta and Ellora Caves</li>\n      <li>Gateway of India, Mumbai</li>\n      <li>Mahabaleshwar</li>\n    </ol>\n  </div>\n  <div class="right">\n    <h2>Local Delicacies</h2>\n    <ul>\n      <li>Puran Poli</li>\n      <li>Misal Pav</li>\n      <li>Vada Pav</li>\n    </ul>\n  </div>\n</body>\n</html>'
+      }
+    ];
+
+    const Q8_B_DATA = [
+      {
+        id: 'q8_b1',
+        title: '(B) 1. Event-Driven JavaScript: Vowel Counter',
+        q: 'Write an event-driven JavaScript program to accept a string from the user and count the total number of vowels (a, e, i, o, u) present in the entered string when a button is clicked.',
+        code: '<!DOCTYPE html>\n<html>\n<head>\n  <title>Vowel Counter</title>\n  <script type="text/javascript">\n    function countVowels() {\n      var str = form1.t1.value.toLowerCase();\n      var count = 0;\n      for (var i = 0; i < str.length; i++) {\n        var ch = str.charAt(i);\n        if (ch == "a" || ch == "e" || ch == "i" || ch == "o" || ch == "u") {\n          count++;\n        }\n      }\n      document.getElementById("res").innerHTML = "Total number of vowels = " + count;\n    }\n  <\/script>\n</head>\n<body>\n  <h2>Count Vowels in a String</h2>\n  <form name="form1">\n    Enter String: <input type="text" name="t1"><br><br>\n    <input type="button" value="Count Vowels" onClick="countVowels()">\n  </form>\n  <p id="res"></p>\n</body>\n</html>'
+      },
+      {
+        id: 'q8_b2',
+        title: '(B) 2. Event-Driven JavaScript: Factorial Calculator',
+        q: 'Write an event-driven JavaScript program to accept a number from the user and display its factorial on click of a button.',
+        code: '<!DOCTYPE html>\n<html>\n<head>\n  <title>Factorial Calculator</title>\n  <script type="text/javascript">\n    function findFactorial() {\n      var n = parseInt(form1.t1.value);\n      var fact = 1;\n      for (var i = 1; i <= n; i++) {\n        fact = fact * i;\n      }\n      document.getElementById("res").innerHTML = "Factorial of " + n + " = " + fact;\n    }\n  <\/script>\n</head>\n<body>\n  <h2>Find Factorial of a Number</h2>\n  <form name="form1">\n    Enter Number: <input type="text" name="t1"><br><br>\n    <input type="button" value="Calculate Factorial" onClick="findFactorial()">\n  </form>\n  <p id="res"></p>\n</body>\n</html>'
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    let currentStudent = null;
+    let activeAdminKey = '';
+    let adminRecords = [];
+    let editingIndex = -1;
+    let confirmCallback = null;
+    let toastTimer = null;
+
+    // =========================================================================
+    // 3. UTILITIES
+    // =========================================================================
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3500);
+    }
+
+    function copyText(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg);
+      } catch (e) {
+        showToast('Could not copy automatically. Please copy manually.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      confirmCallback = onConfirm;
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      confirmCallback = null;
+    }
+
+    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+      if (typeof confirmCallback === 'function') confirmCallback();
+      closeConfirmModal();
+    });
+
+    function calculateGrade(pct) {
+      if (pct >= 90) return 'A+';
+      if (pct >= 80) return 'A';
+      if (pct >= 70) return 'B+';
+      if (pct >= 60) return 'B';
+      if (pct >= 50) return 'C';
+      if (pct >= 35) return 'D';
+      return 'F';
+    }
+
+    function getSheetUrl() {
+      const saved = (localStorage.getItem(SAVED_URL_KEY) || '').trim();
+      return saved || (DEFAULT_GOOGLE_SHEET_URL || '').trim();
+    }
+
+    function loadLocalRecords() {
+      try {
+        return JSON.parse(localStorage.getItem(LOCAL_RECORDS_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalRecords(list) {
+      localStorage.setItem(LOCAL_RECORDS_KEY, JSON.stringify(list));
+    }
+
+    function upsertLocalRecord(rec) {
+      const list = loadLocalRecords();
+      const idx = list.findIndex(r =>
+        String(r.rollNo).trim() === String(rec.rollNo).trim() &&
+        String(r.studentName).trim().toLowerCase() === String(rec.studentName).trim().toLowerCase()
+      );
+      if (idx !== -1) {
+        list[idx] = rec;
+      } else {
+        list.unshift(rec);
+      }
+      saveLocalRecords(list);
+    }
+
+    async function postToSheet(rec) {
+      const url = getSheetUrl();
+      if (!url) return false;
+      try {
+        const fd = new FormData();
+        fd.append('Timestamp', rec.timestamp);
+        fd.append('RollNo', rec.rollNo);
+        fd.append('StudentName', rec.studentName);
+        fd.append('Status', rec.status);
+        fd.append('Objective', rec.objective);
+        fd.append('Subjective', rec.subjective);
+        fd.append('Total', rec.total);
+        fd.append('Percentage', rec.percentage);
+        fd.append('Grade', rec.grade);
+
+        await fetch(url, { method: 'POST', mode: 'no-cors', body: fd });
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function showSection(id) {
+      ['view-register', 'view-exam', 'view-result', 'view-admin'].forEach(sec => {
+        document.getElementById(sec).classList.toggle('hidden', sec !== id);
+      });
+      document.getElementById('exam-progress-bar').classList.toggle('hidden', id !== 'view-exam');
+    }
+
+    // =========================================================================
+    // 4. STEP 1: STUDENT JOIN -> START EXAM
+    // =========================================================================
+    async function startExam(e) {
+      e.preventDefault();
+      const studentName = (document.getElementById('reg-name').value || '').trim();
+      const rollNo = (document.getElementById('reg-roll').value || '').trim();
+
+      if (!studentName || !rollNo) {
+        showToast('Please enter both your Student Name and Roll Number.');
+        return;
+      }
+
+      currentStudent = { studentName, rollNo };
+      const joinRecord = {
+        timestamp: new Date().toLocaleString(),
+        rollNo,
+        studentName,
+        status: 'Joined / In Progress',
+        objective: 0,
+        subjective: 0,
+        total: 0,
+        percentage: '0%',
+        grade: '-'
+      };
+
+      upsertLocalRecord(joinRecord);
+      postToSheet(joinRecord); // Silent background log
+
+      document.getElementById('active-student-banner').textContent = `${studentName} • Roll No.: ${rollNo}`;
+      renderQuestionPaper();
+      updateProgress();
+      showSection('view-exam');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 5. STEP 2: RENDER FULL 80-MARK EXAM PAPER
+    // =========================================================================
+    function renderQuestionPaper() {
+      const container = document.getElementById('questions-container');
+      let html = '';
+
+      // Q.1
+      html += `
+        <div id="sec-q1" class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-800 scroll-mt-24">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3 mb-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Q.1. Fill in the blanks with appropriate words</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">1 mark each</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0">[10 Marks]</span>
+          </div>
+          <div class="space-y-3.5">
+            ${Q1_DATA.map((item, idx) => `
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80">
+                <p class="text-sm font-medium text-slate-800 dark:text-slate-100 mb-2">
+                  <span class="font-bold text-emerald-600 dark:text-emerald-400 mr-1">${idx + 1}.</span> ${escapeHTML(item.text)}
+                </p>
+                <input type="text" id="${item.id}" oninput="updateProgress()" placeholder="Type your answer..."
+                  class="w-full sm:w-80 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 text-sm focus:border-emerald-600 outline-none" />
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      // Q.2
+      html += `
+        <div id="sec-q2" class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-800 scroll-mt-24">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3 mb-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Q.2. State whether the following statements are True or False</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">1 mark each</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0">[10 Marks]</span>
+          </div>
+          <div class="space-y-3">
+            ${Q2_DATA.map((item, idx) => `
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <p class="text-sm font-medium text-slate-800 dark:text-slate-100">
+                  <span class="font-bold text-emerald-600 dark:text-emerald-400 mr-1">${idx + 1}.</span> ${escapeHTML(item.text)}
+                </p>
+                <div class="flex items-center gap-2 shrink-0">
+                  <label class="cursor-pointer">
+                    <input type="radio" name="${item.id}" value="True" onchange="updateProgress()" class="peer sr-only" />
+                    <span class="inline-block px-4 py-1.5 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition">True</span>
+                  </label>
+                  <label class="cursor-pointer">
+                    <input type="radio" name="${item.id}" value="False" onchange="updateProgress()" class="peer sr-only" />
+                    <span class="inline-block px-4 py-1.5 rounded-lg text-xs font-bold border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 transition">False</span>
+                  </label>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      // Q.3
+      html += `
+        <div id="sec-q3" class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-800 scroll-mt-24">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3 mb-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Q.3. Multiple Choice Questions (Select ONE correct answer)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">1 mark each</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0">[10 Marks]</span>
+          </div>
+          <div class="space-y-4">
+            ${Q3_DATA.map((item, idx) => `
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80">
+                <p class="text-sm font-medium text-slate-800 dark:text-slate-100 mb-3">
+                  <span class="font-bold text-emerald-600 dark:text-emerald-400 mr-1">${idx + 1}.</span> ${escapeHTML(item.text)}
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${Object.entries(item.options).map(([key, val]) => `
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-emerald-400 cursor-pointer transition">
+                      <input type="radio" name="${item.id}" value="${key}" onchange="updateProgress()" class="accent-emerald-600 w-4 h-4" />
+                      <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200"><strong>(${key})</strong> ${escapeHTML(val)}</span>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      // Q.4
+      html += `
+        <div id="sec-q4" class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-800 scroll-mt-24">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3 mb-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Q.4. Multiple Choice Questions (Select TWO correct answers)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">2 marks each (max 2 checkboxes per question)</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0">[20 Marks]</span>
+          </div>
+          <div class="space-y-4">
+            ${Q4_DATA.map((item, idx) => `
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80">
+                <div class="flex items-start justify-between gap-2 mb-3">
+                  <p class="text-sm font-medium text-slate-800 dark:text-slate-100">
+                    <span class="font-bold text-emerald-600 dark:text-emerald-400 mr-1">${idx + 1}.</span> ${escapeHTML(item.text)}
+                  </p>
+                  <span id="cnt_${item.id}" class="text-xs font-semibold text-slate-500 shrink-0">0/2</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                  ${Object.entries(item.options).map(([key, val]) => `
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-emerald-400 cursor-pointer transition">
+                      <input type="checkbox" name="${item.id}" value="${key}" onchange="enforceMaxCheck(this, '${item.id}', 2)" class="accent-emerald-600 w-4 h-4" />
+                      <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200"><strong>(${key})</strong> ${escapeHTML(val)}</span>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      // Q.5
+      html += `
+        <div id="sec-q5" class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-800 scroll-mt-24">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3 mb-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Q.5. Multiple Choice Questions (Select THREE correct answers)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">3 marks each (max 3 checkboxes per question)</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0">[06 Marks]</span>
+          </div>
+          <div class="space-y-4">
+            ${Q5_DATA.map((item, idx) => `
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80">
+                <div class="flex items-start justify-between gap-2 mb-3">
+                  <p class="text-sm font-medium text-slate-800 dark:text-slate-100">
+                    <span class="font-bold text-emerald-600 dark:text-emerald-400 mr-1">${idx + 1}.</span> ${escapeHTML(item.text)}
+                  </p>
+                  <span id="cnt_${item.id}" class="text-xs font-semibold text-slate-500 shrink-0">0/3</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                  ${Object.entries(item.options).map(([key, val]) => `
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-emerald-400 cursor-pointer transition">
+                      <input type="checkbox" name="${item.id}" value="${key}" onchange="enforceMaxCheck(this, '${item.id}', 3)" class="accent-emerald-600 w-4 h-4" />
+                      <span class="text-xs sm:text-sm text-slate-700 dark:text-slate-200"><strong>(${key})</strong> ${escapeHTML(val)}</span>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      // Q.6
+      html += `
+        <div id="sec-q6" class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-800 scroll-mt-24">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3 mb-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Q.6. Match the Following</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">1 mark each</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 shrink-0">[04 Marks]</span>
+          </div>
+          <div class="space-y-3">
+            ${Q6_DATA.map((item, idx) => `
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="text-sm font-bold text-slate-800 dark:text-slate-100">
+                  <span class="text-emerald-600 dark:text-emerald-400 mr-1">${idx + 1}.</span> ${escapeHTML(item.colA)}
+                </div>
+                <select id="${item.id}" onchange="updateProgress()"
+                  class="w-full sm:w-96 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-xs sm:text-sm outline-none focus:border-emerald-600">
+                  <option value="">-- Select match from Column B --</option>
+                  ${Q6_OPTIONS.map(opt => `<option value="${opt.key}">${escapeHTML(opt.label)}</option>`).join('')}
+                </select>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      // Q.7
+      html += `
+        <div id="sec-q7" class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-800 scroll-mt-24">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3 mb-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Q.7. Answer the following briefly (Any FIVE out of 8)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">2 marks each &bull; Model answers shown after submission</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 shrink-0">[10 Marks]</span>
+          </div>
+          <div class="space-y-4">
+            ${Q7_DATA.map((item, idx) => `
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 space-y-2">
+                <p class="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                  <span class="font-bold text-emerald-600 dark:text-emerald-400 mr-1">${idx + 1}.</span> ${escapeHTML(item.q)}
+                </p>
+                <textarea id="txt_${item.id}" rows="3" placeholder="Write your brief answer here..."
+                  class="w-full p-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-sm outline-none focus:border-emerald-600"></textarea>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      // Q.8
+      html += `
+        <div id="sec-q8" class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-800 scroll-mt-24">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3 mb-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Q.8. Write Programs (Any ONE from A &amp; Any ONE from B)</h2>
+              <p class="text-xs text-slate-500 dark:text-slate-400">5 marks each &bull; Model code shown after submission</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 shrink-0">[10 Marks]</span>
+          </div>
+
+          <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-3">Section (A) HTML5 + CSS Programs [Any ONE — 5 Marks]</h3>
+          <div class="space-y-4 mb-6">
+            ${Q8_A_DATA.map(item => `
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 space-y-2">
+                <p class="text-sm font-bold text-slate-900 dark:text-white">${escapeHTML(item.title)}</p>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">${escapeHTML(item.q)}</p>
+                <textarea id="txt_${item.id}" rows="5" placeholder="Write your HTML5 + CSS code here..."
+                  class="w-full p-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-xs font-mono outline-none focus:border-emerald-600"></textarea>
+              </div>
+            `).join('')}
+          </div>
+
+          <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 mb-3">Section (B) Event-Driven JavaScript Programs [Any ONE — 5 Marks]</h3>
+          <div class="space-y-4">
+            ${Q8_B_DATA.map(item => `
+              <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/80 space-y-2">
+                <p class="text-sm font-bold text-slate-900 dark:text-white">${escapeHTML(item.title)}</p>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">${escapeHTML(item.q)}</p>
+                <textarea id="txt_${item.id}" rows="5" placeholder="Write your HTML5 + JavaScript code here..."
+                  class="w-full p-3 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 text-xs font-mono outline-none focus:border-emerald-600"></textarea>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function enforceMaxCheck(cb, id, maxAllowed) {
+      const checked = Array.from(document.querySelectorAll(`input[name="${id}"]:checked`));
+      if (checked.length > maxAllowed) {
+        cb.checked = false;
+        showToast(`Maximum ${maxAllowed} options allowed for this question.`);
+        return;
+      }
+      const cnt = document.getElementById('cnt_' + id);
+      if (cnt) cnt.textContent = `${checked.length}/${maxAllowed}`;
+      updateProgress();
+    }
+
+    function updateProgress() {
+      let answered = 0;
+      Q1_DATA.forEach(q => { if ((document.getElementById(q.id)?.value || '').trim()) answered++; });
+      Q2_DATA.forEach(q => { if (document.querySelector(`input[name="${q.id}"]:checked`)) answered++; });
+      Q3_DATA.forEach(q => { if (document.querySelector(`input[name="${q.id}"]:checked`)) answered++; });
+      Q4_DATA.forEach(q => { if (document.querySelectorAll(`input[name="${q.id}"]:checked`).length > 0) answered++; });
+      Q5_DATA.forEach(q => { if (document.querySelectorAll(`input[name="${q.id}"]:checked`).length > 0) answered++; });
+      Q6_DATA.forEach(q => { if (document.getElementById(q.id)?.value) answered++; });
+
+      document.getElementById('progress-count').textContent = answered;
+      document.getElementById('progress-fill').style.width = `${Math.round((answered / 46) * 100)}%`;
+    }
+
+    // =========================================================================
+    // 6. STEP 3: GRADE & SUBMIT EXAM -> PERSONAL RESULT ONLY
+    // =========================================================================
+    function confirmSubmitExam() {
+      openConfirmModal('Submit Your Exam?', 'Once submitted, your answers will be graded and saved. You will see your personal scorecard and model answers.', submitExam);
+    }
+
+    async function submitExam() {
+      let q1 = 0, q2 = 0, q3 = 0, q4 = 0, q5 = 0, q6 = 0;
+      const reviewItems = [];
+
+      Q1_DATA.forEach((item, i) => {
+        const raw = (document.getElementById(item.id)?.value || '').trim();
+        const ok = item.accept.includes(raw.toLowerCase());
+        if (ok) q1++;
+        reviewItems.push({ label: `Q.1.${i + 1}`, ok, yours: raw || '(blank)', correct: item.display });
+      });
+
+      Q2_DATA.forEach((item, i) => {
+        const sel = document.querySelector(`input[name="${item.id}"]:checked`)?.value || '';
+        const ok = sel === item.answer;
+        if (ok) q2++;
+        reviewItems.push({ label: `Q.2.${i + 1}`, ok, yours: sel || '(none)', correct: item.answer });
+      });
+
+      Q3_DATA.forEach((item, i) => {
+        const sel = document.querySelector(`input[name="${item.id}"]:checked`)?.value || '';
+        const ok = sel === item.answer;
+        if (ok) q3++;
+        reviewItems.push({ label: `Q.3.${i + 1}`, ok, yours: sel ? `(${sel}) ${item.options[sel]}` : '(none)', correct: `(${item.answer}) ${item.options[item.answer]}` });
+      });
+
+      Q4_DATA.forEach((item, i) => {
+        const checked = Array.from(document.querySelectorAll(`input[name="${item.id}"]:checked`)).map(el => el.value);
+        const pts = checked.filter(v => item.answers.includes(v)).length;
+        q4 += pts;
+        reviewItems.push({
+          label: `Q.4.${i + 1} (${pts}/2)`,
+          ok: pts === 2,
+          yours: checked.length ? checked.map(k => `(${k})`).join(', ') : '(none)',
+          correct: item.answers.map(k => `(${k}) ${item.options[k]}`).join(', ')
+        });
+      });
+
+      Q5_DATA.forEach((item, i) => {
+        const checked = Array.from(document.querySelectorAll(`input[name="${item.id}"]:checked`)).map(el => el.value);
+        const pts = checked.filter(v => item.answers.includes(v)).length;
+        q5 += pts;
+        reviewItems.push({
+          label: `Q.5.${i + 1} (${pts}/3)`,
+          ok: pts === 3,
+          yours: checked.length ? checked.map(k => `(${k})`).join(', ') : '(none)',
+          correct: item.answers.map(k => `(${k}) ${item.options[k]}`).join(', ')
+        });
+      });
+
+      Q6_DATA.forEach((item, i) => {
+        const val = document.getElementById(item.id)?.value || '';
+        const ok = val === item.answer;
+        if (ok) q6++;
+        const corrOpt = Q6_OPTIONS.find(o => o.key === item.answer)?.label || item.answer;
+        reviewItems.push({ label: `Q.6.${i + 1} (${item.colA})`, ok, yours: val ? `(${val})` : '(none)', correct: corrOpt });
+      });
+
+      const objective = q1 + q2 + q3 + q4 + q5 + q6;
+      const subjective = 0; // Graded later by teacher/admin
+      const total = objective + subjective;
+      const pctNum = Math.round((total / 80) * 1000) / 10;
+      const objPctNum = Math.round((objective / 60) * 1000) / 10;
+      const grade = calculateGrade(pctNum);
+
+      const finalRecord = {
+        timestamp: new Date().toLocaleString(),
+        rollNo: currentStudent.rollNo,
+        studentName: currentStudent.studentName,
+        status: 'Submitted',
+        objective,
+        subjective,
+        total,
+        percentage: `${pctNum}%`,
+        grade
+      };
+
+      upsertLocalRecord(finalRecord);
+      const synced = await postToSheet(finalRecord);
+
+      // Populate Personal Scorecard
+      document.getElementById('res-student-name').textContent = currentStudent.studentName;
+      document.getElementById('res-student-meta').textContent = `Roll No.: ${currentStudent.rollNo} • Submitted: ${finalRecord.timestamp}`;
+      document.getElementById('res-obj-score').textContent = `${objective} / 60`;
+      document.getElementById('res-pct-grade').textContent = `${objPctNum}% Objective • Overall ${pctNum}% (Grade ${grade})`;
+      document.getElementById('res-q1').textContent = q1;
+      document.getElementById('res-q2').textContent = q2;
+      document.getElementById('res-q3').textContent = q3;
+      document.getElementById('res-q4').textContent = q4;
+      document.getElementById('res-q5').textContent = q5;
+      document.getElementById('res-q6').textContent = q6;
+      document.getElementById('res-subj-count').textContent = 'Teacher Review';
+
+      const syncBadge = document.getElementById('result-sync-badge');
+      if (synced) {
+        syncBadge.textContent = '✓ Synced to Cloud';
+        syncBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+      } else {
+        syncBadge.textContent = 'Saved Locally';
+        syncBadge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700';
+      }
+
+      // Render Objective Answer Review
+      document.getElementById('review-answers-list').innerHTML = reviewItems.map(r => `
+        <div class="p-3 rounded-xl border ${r.ok ? 'bg-emerald-50/60 dark:bg-emerald-950/30 border-emerald-200 dark:border-emerald-800' : 'bg-rose-50/60 dark:bg-rose-950/30 border-rose-200 dark:border-rose-800'} flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-xs">
+          <span class="font-bold text-slate-800 dark:text-slate-100">${escapeHTML(r.label)}</span>
+          <span class="${r.ok ? 'text-emerald-700 dark:text-emerald-300' : 'text-rose-700 dark:text-rose-300'} font-semibold">
+            Your Answer: ${escapeHTML(r.yours)} ${r.ok ? '✓' : `| Correct: ${escapeHTML(r.correct)}`}
+          </span>
+        </div>
+      `).join('');
+
+      // Render Q.7 & Q.8 Model Answers (Only visible after submission)
+      const subjHtml = [
+        ...Q7_DATA.map((item, i) => `
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-2">
+            <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Q.7.${i + 1}. ${escapeHTML(item.q)}</p>
+            <pre class="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-xs text-slate-800 dark:text-slate-200 whitespace-pre-wrap font-sans leading-relaxed">${escapeHTML(item.model)}</pre>
+          </div>
+        `),
+        ...[...Q8_A_DATA, ...Q8_B_DATA].map(item => `
+          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 space-y-2">
+            <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Q.8 ${escapeHTML(item.title)}</p>
+            <pre class="p-3 rounded-lg bg-slate-900 text-emerald-300 text-xs font-mono overflow-x-auto leading-relaxed border border-slate-700">${escapeHTML(item.code)}</pre>
+          </div>
+        `)
+      ].join('');
+      document.getElementById('review-subjective-list').innerHTML = subjHtml;
+      document.getElementById('review-answers-panel').classList.add('hidden');
+
+      showSection('view-result');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Exam submitted! Your personal scorecard is ready.');
+    }
+
+    function toggleReviewAnswers() {
+      document.getElementById('review-answers-panel').classList.toggle('hidden');
+    }
+
+    function resetForNewStudent() {
+      currentStudent = null;
+      document.getElementById('registration-form').reset();
+      showSection('view-register');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 7. OWNER / ADMIN LOGIN & DASHBOARD
+    // =========================================================================
+    function openAdminModal() {
+      if (activeAdminKey) {
+        showSection('view-admin');
+        return;
+      }
+      document.getElementById('admin-key-input').value = '';
+      document.getElementById('admin-login-error').classList.add('hidden');
+      document.getElementById('admin-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('admin-key-input').focus(), 50);
+    }
+
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+    }
+
+    async function verifyAdminLogin(e) {
+      e.preventDefault();
+      const key = (document.getElementById('admin-key-input').value || '').trim();
+      const errEl = document.getElementById('admin-login-error');
+      const btn = document.getElementById('admin-login-submit');
+      errEl.classList.add('hidden');
+
+      const url = getSheetUrl();
+      if (url) {
+        btn.disabled = true;
+        btn.textContent = 'Verifying...';
+        try {
+          const res = await fetch(`${url}?action=get&key=${encodeURIComponent(key)}`);
+          const data = await res.json();
+          if (data && data.ok) {
+            activeAdminKey = key;
+            adminRecords = Array.isArray(data.rows) ? data.rows : [];
+            closeAdminModal();
+            openUnlockedAdmin(false);
+          } else {
+            errEl.textContent = 'Invalid Admin Key. Please try again.';
+            errEl.classList.remove('hidden');
+          }
+        } catch (err) {
+          errEl.textContent = 'Could not reach Google Sheets. Check your Web App URL or internet connection.';
+          errEl.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Unlock Dashboard';
+        }
+      } else {
+        if (key === LOCAL_ADMIN_KEY) {
+          activeAdminKey = key;
+          adminRecords = loadLocalRecords();
+          closeAdminModal();
+          openUnlockedAdmin(true);
+        } else {
+          errEl.textContent = 'Invalid Admin Key. Please try again.';
+          errEl.classList.remove('hidden');
+        }
+      }
+    }
+
+    function openUnlockedAdmin(isLocalMode) {
+      document.getElementById('admin-local-banner').classList.toggle('hidden', !isLocalMode);
+      document.getElementById('admin-sheet-url').value = getSheetUrl();
+      renderAdminKPIs();
+      renderAdminTable();
+      showSection('view-admin');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function refreshAdminData() {
+      const url = getSheetUrl();
+      if (!url) {
+        adminRecords = loadLocalRecords();
+        renderAdminKPIs();
+        renderAdminTable();
+        showToast('Refreshed local records.');
+        return;
+      }
+      try {
+        const res = await fetch(`${url}?action=get&key=${encodeURIComponent(activeAdminKey)}`);
+        const data = await res.json();
+        if (data && data.ok) {
+          adminRecords = Array.isArray(data.rows) ? data.rows : [];
+          renderAdminKPIs();
+          renderAdminTable();
+          showToast(`Synced ${adminRecords.length} records from Google Sheets.`);
+        } else {
+          showToast('Admin Key rejected by Google Sheets.');
+        }
+      } catch (e) {
+        showToast('Failed to refresh cloud data.');
+      }
+    }
+
+    function renderAdminKPIs() {
+      const totalJoined = adminRecords.length;
+      const submitted = adminRecords.filter(r => r.status === 'Submitted');
+      const subCount = submitted.length;
+      const highest = subCount ? Math.max(...submitted.map(r => Number(r.total) || 0)) : 0;
+      const avg = subCount ? Math.round((submitted.reduce((a, r) => a + (Number(r.total) || 0), 0) / subCount) * 10) / 10 : 0;
+
+      document.getElementById('kpi-joined').textContent = totalJoined;
+      document.getElementById('kpi-submitted').textContent = subCount;
+      document.getElementById('kpi-avg').textContent = `${avg} / 80`;
+      document.getElementById('kpi-highest').textContent = `${highest} / 80`;
+    }
+
+    function renderAdminTable() {
+      const q = (document.getElementById('admin-search').value || '').trim().toLowerCase();
+      const statusFilter = document.getElementById('admin-status-filter').value;
+
+      const filtered = adminRecords
+        .map((r, origIdx) => ({ ...r, _idx: origIdx }))
+        .filter(r => {
+          const matchesStatus = statusFilter === 'ALL' || r.status === statusFilter;
+          const matchesSearch = !q ||
+            String(r.studentName).toLowerCase().includes(q) ||
+            String(r.rollNo).toLowerCase().includes(q);
+          return matchesStatus && matchesSearch;
+        });
+
+      const tbody = document.getElementById('admin-table-body');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="py-10 text-center text-slate-400">No student records found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => `
+        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
+          <td class="py-2.5 px-3 font-mono text-xs font-semibold whitespace-nowrap">${escapeHTML(r.rollNo)}</td>
+          <td class="py-2.5 px-3 font-semibold text-slate-900 dark:text-white whitespace-nowrap">${escapeHTML(r.studentName)}</td>
+          <td class="py-2.5 px-3 whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${r.status === 'Submitted' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${escapeHTML(r.status)}</span>
+          </td>
+          <td class="py-2.5 px-3 text-center font-semibold">${r.objective}</td>
+          <td class="py-2.5 px-3 text-center font-semibold">${r.subjective}</td>
+          <td class="py-2.5 px-3 text-center font-extrabold text-emerald-700 dark:text-emerald-400">${r.total}</td>
+          <td class="py-2.5 px-3 text-center font-semibold">${escapeHTML(r.percentage)}</td>
+          <td class="py-2.5 px-3 text-center font-bold">${escapeHTML(r.grade)}</td>
+          <td class="py-2.5 px-3 text-[11px] text-slate-500 whitespace-nowrap">${escapeHTML(r.timestamp)}</td>
+          <td class="py-2.5 px-3 text-right whitespace-nowrap no-print">
+            <button type="button" onclick="openEditSubjModal(${r._idx})" class="text-xs font-semibold text-emerald-600 hover:underline">Edit Q7/Q8</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openEditSubjModal(idx) {
+      const rec = adminRecords[idx];
+      if (!rec) return;
+      editingIndex = idx;
+      document.getElementById('edit-subj-student-label').textContent = `${rec.studentName} (Roll No.: ${rec.rollNo}) — Objective: ${rec.objective}/60`;
+      document.getElementById('edit-subj-input').value = rec.subjective || 0;
+      document.getElementById('edit-subj-modal').classList.remove('hidden');
+    }
+
+    function closeEditSubjModal() {
+      document.getElementById('edit-subj-modal').classList.add('hidden');
+      editingIndex = -1;
+    }
+
+    async function saveEditedSubjective() {
+      if (editingIndex < 0 || !adminRecords[editingIndex]) return;
+      const subj = Math.max(0, Math.min(20, parseInt(document.getElementById('edit-subj-input').value, 10) || 0));
+      const rec = adminRecords[editingIndex];
+      rec.subjective = subj;
+      rec.total = (Number(rec.objective) || 0) + subj;
+      const pct = Math.round((rec.total / 80) * 1000) / 10;
+      rec.percentage = `${pct}%`;
+      rec.grade = calculateGrade(pct);
+
+      upsertLocalRecord(rec);
+      const synced = await postToSheet(rec);
+      renderAdminKPIs();
+      renderAdminTable();
+      closeEditSubjModal();
+      showToast(synced ? 'Subjective marks updated & synced to Google Sheets!' : 'Subjective marks updated locally!');
+    }
+
+    function logoutAdmin() {
+      activeAdminKey = '';
+      adminRecords = [];
+      showSection(currentStudent ? 'view-exam' : 'view-register');
+      showToast('Admin Dashboard locked.');
+    }
+
+    // =========================================================================
+    // 8. ADMIN EXPORTS (EXCEL .xlsx, CSV, TSV) & CLOUD SETUP HELPERS
+    // =========================================================================
+    function exportAdminExcel() {
+      if (adminRecords.length === 0) {
+        showToast('No records to export.');
+        return;
+      }
+      if (typeof XLSX === 'undefined') {
+        showToast('Offline detected — downloading CSV instead.');
+        exportAdminCSV();
+        return;
+      }
+      const rows = adminRecords.map((r, i) => ({
+        'Sr.': i + 1,
+        'Roll No.': r.rollNo,
+        'Student Name': r.studentName,
+        'Status': r.status,
+        'Objective (/60)': r.objective,
+        'Subjective (/20)': r.subjective,
+        'Total (/80)': r.total,
+        'Percentage': r.percentage,
+        'Grade': r.grade,
+        'Timestamp': r.timestamp
+      }));
+      const ws = XLSX.utils.json_to_sheet(rows);
+      ws['!cols'] = [
+        { wch: 5 }, { wch: 14 }, { wch: 24 }, { wch: 20 },
+        { wch: 15 }, { wch: 16 }, { wch: 12 }, { wch: 12 }, { wch: 8 }, { wch: 22 }
+      ];
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Student Marks');
+      XLSX.writeFile(wb, 'HSC_IT_Student_Marks.xlsx');
+      showToast('Excel file (HSC_IT_Student_Marks.xlsx) downloaded!');
+    }
+
+    function exportAdminCSV() {
+      if (adminRecords.length === 0) {
+        showToast('No records to export.');
+        return;
+      }
+      const headers = ['Sr.', 'Roll No.', 'Student Name', 'Status', 'Objective (/60)', 'Subjective (/20)', 'Total (/80)', 'Percentage', 'Grade', 'Timestamp'];
+      const esc = v => `"${String(v).replace(/"/g, '""')}"`;
+      const lines = [
+        headers.map(esc).join(','),
+        ...adminRecords.map((r, i) => [
+          i + 1, r.rollNo, r.studentName, r.status,
+          r.objective, r.subjective, r.total, r.percentage, r.grade, r.timestamp
+        ].map(esc).join(','))
+      ];
+      const blob = new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `HSC_IT_Student_Marks_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('CSV file downloaded!');
+    }
+
+    function copyAdminTSV() {
+      if (adminRecords.length === 0) {
+        showToast('No records to copy.');
+        return;
+      }
+      const headers = ['Sr.', 'Roll No.', 'Student Name', 'Status', 'Objective (/60)', 'Subjective (/20)', 'Total (/80)', 'Percentage', 'Grade', 'Timestamp'];
+      const tsv = [
+        headers.join('\t'),
+        ...adminRecords.map((r, i) => [
+          i + 1, r.rollNo, r.studentName, r.status,
+          r.objective, r.subjective, r.total, r.percentage, r.grade, r.timestamp
+        ].join('\t'))
+      ].join('\n');
+      copyText(tsv, 'Copied! Paste directly into Google Sheets or Excel (Ctrl+V).');
+    }
+
+    function saveAdminSheetUrl() {
+      const val = (document.getElementById('admin-sheet-url').value || '').trim();
+      localStorage.setItem(SAVED_URL_KEY, val);
+      document.getElementById('admin-local-banner').classList.toggle('hidden', !!val);
+      showToast(val ? 'Google Sheet URL saved! Click Refresh Data.' : 'URL cleared (Local Mode).');
+    }
+
+    async function sendTestRow() {
+      const url = (document.getElementById('admin-sheet-url').value || '').trim() || getSheetUrl();
+      if (!url) {
+        showToast('Please paste your Google Apps Script Web App URL first.');
+        return;
+      }
+      localStorage.setItem(SAVED_URL_KEY, url);
+      const ok = await postToSheet({
+        timestamp: new Date().toLocaleString(),
+        rollNo: 'TEST-01',
+        studentName: 'Test Student',
+        status: 'Submitted',
+        objective: 60,
+        subjective: 20,
+        total: 80,
+        percentage: '100%',
+        grade: 'A+'
+      });
+      showToast(ok ? 'Test row sent! Check your Google Sheet or click Refresh Data.' : 'Failed to send test row.');
+    }
+
+    function copyAppsScript() {
+      copyText(document.getElementById('apps-script-code').textContent, 'Apps Script code copied!');
+    }
+
+    // =========================================================================
+    // 9. THEME & INIT
+    // =========================================================================
+    function initTheme() {
+      const isDark = localStorage.getItem(THEME_KEY) === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      showSection('view-register');
+    });
+  </script>
+</body>
+</html>
