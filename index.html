@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HSC Class 12 IT (Code 97) — Online Exam &amp; Marks Portal</title>
+  <title>HSC Class 12 IT (Code 97) • Online Exam &amp; Marks Portal</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- SheetJS for genuine .xlsx Excel export -->
@@ -29,6 +29,7 @@
     html { scroll-behavior: smooth; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .scroll-mt-exam { scroll-margin-top: 8.5rem; }
     @media print {
       header, #exam-progress-bar, footer, #toast, .no-print {
         display: none !important;
@@ -55,9 +56,9 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col font-sans transition-colors duration-200">
 
-  <!-- Sticky Dark Navy Top Navigation (Preserved Across Light & Dark Modes) -->
-  <header class="sticky top-0 z-40 bg-slate-900 text-white border-b border-slate-800 shadow-md">
-    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+  <!-- Sticky Dark Navy Top Navigation (#0f172a) -->
+  <header class="sticky top-0 z-40 bg-[#0f172a] text-white border-b border-slate-800 shadow-md">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center shadow-sm shrink-0 text-base">
           IT
@@ -91,13 +92,18 @@
       </div>
     </div>
 
-    <!-- Live Exam Progress Bar -->
-    <div id="exam-progress-bar" class="hidden bg-slate-950/90 border-t border-slate-800 px-4 py-2">
-      <div class="max-w-5xl mx-auto flex items-center justify-between gap-4 text-xs">
-        <span id="progress-student-label" class="font-semibold text-slate-300 truncate">Candidate</span>
-        <div class="flex items-center gap-3 shrink-0">
-          <span id="progress-count-label" class="font-mono font-bold text-emerald-400">0/46 Answered</span>
-          <div class="w-24 sm:w-36 h-2 bg-slate-800 rounded-full overflow-hidden">
+    <!-- Sticky Exam Progress Bar with One-Tap Hide/Show Palette Toggle -->
+    <div id="exam-progress-bar" class="hidden bg-slate-950/95 border-t border-slate-800 px-4 py-2">
+      <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span id="progress-student-label" class="font-semibold text-slate-300 truncate max-w-[190px] sm:max-w-md">Candidate</span>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" id="palette-toggle-btn" onclick="togglePaletteVisibility()"
+            class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300 font-bold text-[11px] flex items-center gap-1.5 transition">
+            <span id="palette-toggle-icon">🗂️</span>
+            <span id="palette-toggle-label">Hide Palette</span>
+          </button>
+          <span id="progress-count-label" class="font-mono font-bold text-emerald-400">0/58 Answered</span>
+          <div class="hidden sm:block w-28 h-2 bg-slate-800 rounded-full overflow-hidden">
             <div id="progress-fill" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
           </div>
         </div>
@@ -106,7 +112,7 @@
   </header>
 
   <!-- Main Content Area -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8">
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
 
     <!-- ==================== VIEW 1: STUDENT ENTRY SCREEN ==================== -->
     <section id="view-entry" class="max-w-xl mx-auto">
@@ -161,45 +167,125 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 2: ACTIVE EXAM SCREEN ==================== -->
-    <section id="view-exam" class="hidden space-y-6">
+    <!-- ==================== VIEW 2: ACTIVE EXAM SCREEN (MSBSHSE PALETTE + CODE RUNNER) ==================== -->
+    <section id="view-exam" class="hidden space-y-4">
       <!-- Paper Banner -->
-      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
-        <div>
-          <span id="exam-paper-badge" class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold mb-1">
-            Paper 1
-          </span>
-          <h2 id="exam-paper-title" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span id="exam-paper-badge" class="inline-block px-2.5 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">
+              Paper 1
+            </span>
+            <span id="exam-attempt-badge" class="hidden inline-block px-2.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold">
+              Attempt #1
+            </span>
+          </div>
+          <h2 id="exam-paper-title" class="text-base sm:text-xl font-extrabold text-slate-900 dark:text-white truncate">
             HSC IT Exam
           </h2>
           <p id="exam-student-meta" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             Candidate details
           </p>
         </div>
-        <button type="button" onclick="scrollToSubmit()"
-          class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white text-xs font-bold self-start sm:self-center transition">
-          Jump to Submit ↓
-        </button>
-      </div>
-
-      <!-- Questions Form -->
-      <form id="exam-questions-form" class="space-y-6">
-        <div id="questions-container" class="space-y-6"></div>
-
-        <!-- Submit Card -->
-        <div id="submit-box" class="bg-white dark:bg-slate-900 border-2 border-emerald-500/40 rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div>
-            <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Ready to Submit Your Exam?</h3>
-            <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">
-              Objective questions (Q.1–Q.6, 60 Marks) are graded instantly. Your typed Q.7 &amp; Q.8 answers (20 Marks) are saved securely for your teacher/examiner to review and grade.
-            </p>
-          </div>
-          <button type="submit" id="submit-exam-btn"
-            class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm transition shrink-0">
-            Submit Final Answers ✓
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" onclick="scrollToSubmit()"
+            class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white text-xs font-bold transition">
+            Jump to Submit ↓
           </button>
         </div>
-      </form>
+      </div>
+
+      <!-- Horizontal MSBSHSE Section Tab Strip (Scrollable on Mobile, Clean Row on Desktop) -->
+      <div id="msbshse-section-strip" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-2 shadow-sm">
+        <div id="section-tabs-container" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Responsive Exam Grid: Questions Column + Sticky Right-Side MSBSHSE Palette (Desktop) / Compact Top Panel (Mobile) -->
+      <div id="exam-layout-grid" class="flex flex-col lg:flex-row items-start gap-5">
+
+        <!-- MSBSHSE Question Palette Card (Order 1 on Mobile below Section Strip, Order 2 Sticky Right Sidebar on Desktop) -->
+        <aside id="msbshse-palette-panel" class="w-full lg:w-80 lg:order-2 lg:sticky lg:top-[7.5rem] shrink-0">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
+            <!-- Palette Header -->
+            <div class="px-4 py-3 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-900 dark:text-white">Question Palette</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400">MSBSHSE Board Navigation</p>
+              </div>
+              <button type="button" onclick="togglePaletteVisibility()"
+                class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition">
+                Hide ✕
+              </button>
+            </div>
+
+            <!-- Color-Coded MSBSHSE Status Legend -->
+            <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 grid grid-cols-2 gap-x-2 gap-y-1.5 text-[11px] font-semibold">
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded bg-emerald-500 shrink-0"></span>
+                <span class="text-slate-700 dark:text-slate-300">Answered (<span id="leg-answered">0</span>)</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded bg-rose-500 shrink-0"></span>
+                <span class="text-slate-700 dark:text-slate-300">Not Ans (<span id="leg-unanswered">0</span>)</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded bg-purple-600 shrink-0"></span>
+                <span class="text-slate-700 dark:text-slate-300">Review (<span id="leg-review">0</span>)</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 shrink-0"></span>
+                <span class="text-slate-700 dark:text-slate-300">Not Visited (<span id="leg-notvisited">58</span>)</span>
+              </div>
+              <div class="col-span-2 flex items-center gap-1.5 pt-0.5">
+                <span class="w-3 h-3 rounded bg-amber-100 dark:bg-amber-900/60 border-2 border-amber-500 shrink-0"></span>
+                <span class="text-slate-700 dark:text-slate-300">Current Question</span>
+              </div>
+            </div>
+
+            <!-- Numbered Question Grid Grouped by Section -->
+            <div id="palette-buttons-container" class="p-4 space-y-3 max-h-64 lg:max-h-[46vh] overflow-y-auto">
+              <!-- Populated dynamically by JS -->
+            </div>
+
+            <!-- Palette Footer Summary & Submit Button -->
+            <div class="px-4 py-3 bg-slate-50 dark:bg-slate-950/70 border-t border-slate-200 dark:border-slate-800 space-y-2.5">
+              <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 dark:text-slate-300">
+                <span>Answered: <strong id="pal-sum-answered" class="text-emerald-600 dark:text-emerald-400">0/58</strong></span>
+                <span>Review: <strong id="pal-sum-review" class="text-purple-600 dark:text-purple-400">0</strong></span>
+              </div>
+              <button type="button" onclick="confirmSubmitExam()"
+                class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm transition flex items-center justify-center gap-1.5">
+                <span>🔒</span>
+                <span>Submit Entire Exam</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Exam Questions Column (Expands to Full Width When Palette is Hidden) -->
+        <div id="exam-questions-col" class="w-full lg:flex-1 lg:order-1 min-w-0">
+          <form id="exam-questions-form" class="space-y-6">
+            <div id="questions-container" class="space-y-6"></div>
+
+            <!-- Submit Card -->
+            <div id="submit-box" class="bg-white dark:bg-slate-900 border-2 border-emerald-500/40 rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Ready to Submit Your Exam?</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">
+                  Objective questions (Q.1–Q.6, 60 Marks) are graded instantly. Your typed Q.7 &amp; Q.8 answers (20 Marks) are saved securely for your teacher/examiner to review and grade.
+                </p>
+              </div>
+              <button type="submit" id="submit-exam-btn"
+                class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm transition shrink-0">
+                Submit Final Answers ✓
+              </button>
+            </div>
+          </form>
+        </div>
+
+      </div>
     </section>
 
     <!-- ==================== VIEW 3: PRIVATE STUDENT RESULT SCREEN ==================== -->
@@ -207,9 +293,14 @@
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
           <div>
-            <span class="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">
-              ✓ Exam Submitted Successfully
-            </span>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-xs font-bold">
+                ✓ Exam Submitted Successfully
+              </span>
+              <span id="res-attempt-pill" class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold">
+                Attempt #1
+              </span>
+            </div>
             <h2 id="res-student-heading" class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-2">
               Student Result Card
             </h2>
@@ -248,7 +339,7 @@
       <!-- Detailed Answer Key & Model Solutions Review -->
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
         <h3 class="text-lg font-extrabold text-slate-900 dark:text-white mb-1">Answer Key &amp; Model Solutions Review</h3>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">Compare your responses with the verified answer key below.</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-5">Compare your responses with the verified answer key below. You can also run your Q.8 HTML/JS code live.</p>
         <div id="res-review-list" class="space-y-4"></div>
       </div>
     </section>
@@ -362,6 +453,7 @@
                 <th class="py-3 px-3 whitespace-nowrap">Roll No.</th>
                 <th class="py-3 px-3 whitespace-nowrap">Student Name</th>
                 <th class="py-3 px-3 whitespace-nowrap">Paper</th>
+                <th class="py-3 px-3 whitespace-nowrap">Attempt</th>
                 <th class="py-3 px-3 whitespace-nowrap">Status</th>
                 <th class="py-3 px-3 whitespace-nowrap">Obj (/60)</th>
                 <th class="py-3 px-3 whitespace-nowrap">Subj (/20)</th>
@@ -373,7 +465,7 @@
             </thead>
             <tbody id="admin-table-body" class="divide-y divide-slate-200 dark:divide-slate-800">
               <tr>
-                <td colspan="10" class="py-8 text-center text-slate-500 text-xs">No student records yet.</td>
+                <td colspan="11" class="py-8 text-center text-slate-500 text-xs">No student records yet.</td>
               </tr>
             </tbody>
           </table>
@@ -413,7 +505,7 @@
           </div>
 
           <p class="text-xs text-slate-500 dark:text-slate-400">
-            Update <code class="font-mono">Code.gs</code> in your Google Sheet with this script and redeploy via <strong>Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy</strong> to save Q.7–8 answers and allow both <code class="font-mono">764319</code> and <code class="font-mono">sujalgoat</code> to grade out of 20.
+            Update <code class="font-mono">Code.gs</code> in your Google Sheet with this backward-compatible 14-column script and redeploy via <strong>Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy</strong>. Your existing rows and URL stay 100% intact.
           </p>
           <pre id="apps-script-preview" class="p-4 rounded-xl bg-slate-950 text-emerald-300 font-mono text-[11px] overflow-x-auto max-h-64"></pre>
         </div>
@@ -483,19 +575,22 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 2: Q.7 & Q.8 SUBJECTIVE EVALUATION MODAL ==================== -->
+  <!-- ==================== MODAL 2: Q.7 & Q.8 AUTO-SUM RUBRIC + LIVE CODE RUNNER MODAL ==================== -->
   <div id="eval-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" onclick="handleEvalBackdropClick(event)">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-3xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-4xl w-full max-h-[94vh] flex flex-col shadow-2xl overflow-hidden">
 
       <!-- Modal Sticky Header -->
-      <div class="px-5 py-4 bg-slate-900 text-white border-b border-slate-800 flex items-start justify-between gap-3 shrink-0">
+      <div class="px-5 py-4 bg-[#0f172a] text-white border-b border-slate-800 flex items-start justify-between gap-3 shrink-0">
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-extrabold uppercase tracking-wider">
-              Q.7 &amp; Q.8 Evaluation
+              MSBSHSE Auto-Sum Rubric
             </span>
             <span id="eval-paper-pill" class="px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-slate-200 text-[10px] font-bold">
               Paper 1
+            </span>
+            <span id="eval-attempt-pill" class="px-2 py-0.5 rounded-md bg-slate-800 border border-slate-700 text-amber-300 text-[10px] font-bold">
+              Attempt #1
             </span>
             <span id="eval-obj-pill" class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-mono font-bold">
               Obj: 0 / 60
@@ -511,53 +606,51 @@
         </button>
       </div>
 
-      <!-- Filter Bar Inside Modal -->
+      <!-- Filter & Section Subtotal Bar Inside Modal -->
       <div class="px-5 py-3 bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 shrink-0">
         <div class="inline-flex rounded-xl bg-slate-200/80 dark:bg-slate-800 p-1 gap-1">
           <button type="button" id="eval-filter-all" onclick="setEvalFilterMode('all')"
             class="px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm">
-            Show All Questions (12)
+            Show All (12)
           </button>
           <button type="button" id="eval-filter-attempted" onclick="setEvalFilterMode('attempted')"
             class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white">
             Attempted Only (0)
           </button>
         </div>
-        <span id="eval-attempt-summary" class="text-xs font-semibold text-slate-500 dark:text-slate-400">
-          0 of 12 answered
-        </span>
+
+        <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono font-bold">
+          <span id="rubric-pill-q7" class="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300">
+            Q.7 (Best 5): 0 / 10
+          </span>
+          <span id="rubric-pill-q8a" class="px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-blue-800 dark:text-blue-300">
+            Q.8A (Best 1): 0 / 5
+          </span>
+          <span id="rubric-pill-q8b" class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-800 dark:text-indigo-300">
+            Q.8B (Best 1): 0 / 5
+          </span>
+        </div>
       </div>
 
-      <!-- Scrollable Question & Answer Body -->
+      <!-- Scrollable Question, Code Runner & Rubric Body -->
       <div id="eval-modal-body" class="flex-1 overflow-y-auto px-5 py-4 space-y-5">
         <!-- Populated dynamically by JS -->
       </div>
 
-      <!-- Sticky Modal Footer: Give Marks (/20) + Live Total Preview + Save Button -->
-      <div class="px-5 py-4 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
-        <div class="flex flex-wrap items-center gap-3">
-          <div>
-            <label for="eval-marks-input" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">
-              Give Subjective Marks (out of 20)
-            </label>
-            <div class="flex items-center gap-2">
-              <input type="number" id="eval-marks-input" min="0" max="20" step="0.5" value="0" oninput="updateEvalLivePreview()"
-                class="w-24 px-3 py-2 rounded-xl border-2 border-emerald-500/60 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-mono text-base font-extrabold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-              <span class="text-sm font-bold text-slate-500 dark:text-slate-400">/ 20</span>
-            </div>
-          </div>
-
-          <div class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">New Total Preview</p>
-            <p id="eval-live-total" class="text-xs sm:text-sm font-extrabold text-emerald-700 dark:text-emerald-400 font-mono mt-0.5">
-              0 / 80 (0.0% • Needs Improvement)
-            </p>
-          </div>
+      <!-- Sticky Modal Footer: Auto-Sum Formula + Live Total Preview + Save Button -->
+      <div class="px-5 py-4 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3 shrink-0">
+        <div class="space-y-1 min-w-0">
+          <p id="eval-rubric-formula" class="text-xs sm:text-sm font-mono font-extrabold text-slate-900 dark:text-white">
+            Q.7 (0/10) + Q.8A (0/5) + Q.8B (0/5) = Total Subjective: 0 / 20
+          </p>
+          <p id="eval-live-total" class="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">
+            Final Score: 0 / 80 (0.0% • Needs Improvement)
+          </p>
         </div>
 
-        <button type="button" id="eval-save-btn" onclick="saveEvalModalMarks()"
-          class="w-full sm:w-auto px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-extrabold text-xs sm:text-sm shadow-sm transition shrink-0">
-          Save Marks (/20) &amp; Sync ✓
+        <button type="button" id="eval-save-btn" onclick="saveEvalModalRubric()"
+          class="w-full md:w-auto px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-extrabold text-xs sm:text-sm shadow-sm transition shrink-0">
+          💾 Save Rubric &amp; Sync Marks
         </button>
       </div>
 
@@ -576,7 +669,7 @@
         </button>
         <button type="button" id="confirm-ok-btn"
           class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold">
-          Yes, Clear Everything
+          Confirm
         </button>
       </div>
     </div>
@@ -594,13 +687,14 @@
     const MASTER_ADMIN_KEY = "sujalgoat";
     const VIEWER_ADMIN_KEY = "764319";
 
-    const LOCAL_RECORDS_KEY = "hsc_it_portal_records_v7";
-    const SAVED_URL_KEY = "hsc_it_portal_sheet_url_v7";
-    const CUSTOM_PAPERS_KEY = "hsc_it_portal_custom_papers_v7";
-    const THEME_KEY = "hsc_it_portal_theme_v7";
+    const LOCAL_RECORDS_KEY = "hsc_it_portal_records_v8";
+    const SAVED_URL_KEY = "hsc_it_portal_sheet_url_v8";
+    const CUSTOM_PAPERS_KEY = "hsc_it_portal_custom_papers_v8";
+    const THEME_KEY = "hsc_it_portal_theme_v8";
+    const PALETTE_PREF_KEY = "hsc_it_portal_palette_visible_v8";
 
     // =========================================================================
-    // 1. BUILT-IN 80-MARK QUESTION PAPERS (PAPER 1 & PAPER 2)
+    // 1. BUILT-IN 80-MARK QUESTION PAPERS (PAPER 1 & PAPER 2 — NO GROUP 8)
     // =========================================================================
     const EXAM_PAPERS = [
       {
@@ -677,10 +771,10 @@
           { id: "p1_q7_8", text: "8) Explain in brief AI.", modelAns: "• Definition: Artificial Intelligence is a branch of computer science focused on creating intelligent machines that sense, calculate, act, and respond like humans.\n• Sub-fields: Machine Learning, Neural Networks, Deep Learning, Computer Vision, NLP." }
         ],
         q8: [
-          { id: "p1_q8_1", text: "Q.8.A (1): Write HTML program to create list of 5 flowers in unordered list and 5 fruits in ordered list.", modelAns: "<!DOCTYPE html>\n<html>\n<head><title>Flowers and Fruits</title></head>\n<body>\n  <h3>5 Flowers</h3>\n  <ul>\n    <li>Rose</li>\n    <li>Lotus</li>\n    <li>Jasmine</li>\n    <li>Sunflower</li>\n    <li>Lily</li>\n  </ul>\n  <h3>5 Fruits</h3>\n  <ol>\n    <li>Mango</li>\n    <li>Apple</li>\n    <li>Banana</li>\n    <li>Orange</li>\n    <li>Grapes</li>\n  </ol>\n</body>\n</html>" },
-          { id: "p1_q8_2", text: "Q.8.A (2): Write HTML code to accept name of doctor, Date and time of appointment using form.", modelAns: "<!DOCTYPE html>\n<html>\n<head><title>Doctor Appointment Form</title></head>\n<body>\n  <form>\n    Name of Doctor: <input type=\"text\" name=\"doctor\"><br><br>\n    Date of Appointment: <input type=\"date\" name=\"date\"><br><br>\n    Time of Appointment: <input type=\"time\" name=\"time\"><br><br>\n    <input type=\"submit\" value=\"Submit\">\n  </form>\n</body>\n</html>" },
-          { id: "p1_q8_3", text: "Q.8.B (1): Write event driven program in JavaScript to accept height and base from the user and find area of triangle.", modelAns: "<!DOCTYPE html>\n<html>\n<head>\n<title>Area of Triangle</title>\n<script type=\"text/javascript\">\nfunction areaTriangle() {\n  var b = parseFloat(frm1.base.value);\n  var h = parseFloat(frm1.height.value);\n  var area = 0.5 * b * h;\n  document.write(\"Area of triangle = \" + area);\n}\n<\/script>\n</head>\n<body>\n  <form name=\"frm1\">\n    Base: <input type=\"text\" name=\"base\"><br><br>\n    Height: <input type=\"text\" name=\"height\"><br><br>\n    <input type=\"button\" value=\"Calculate Area\" onclick=\"areaTriangle()\">\n  </form>\n</body>\n</html>" },
-          { id: "p1_q8_4", text: "Q.8.B (2): Write event driven program in JavaScript to display multiplication table of 7.", modelAns: "<!DOCTYPE html>\n<html>\n<head>\n<title>Table of 7</title>\n<script type=\"text/javascript\">\nfunction tableSeven() {\n  for (var i = 1; i <= 10; i++) {\n    document.write(\"7 x \" + i + \" = \" + (7 * i) + \"<br>\");\n  }\n}\n<\/script>\n</head>\n<body>\n  <form name=\"frm2\">\n    <input type=\"button\" value=\"Show Table of 7\" onclick=\"tableSeven()\">\n  </form>\n</body>\n</html>" }
+          { id: "p1_q8_1", group: "A", text: "Q.8.A (1): Write HTML program to create list of 5 flowers in unordered list and 5 fruits in ordered list.", modelAns: "<!DOCTYPE html>\n<html>\n<head><title>Flowers and Fruits</title></head>\n<body>\n  <h3>5 Flowers</h3>\n  <ul>\n    <li>Rose</li>\n    <li>Lotus</li>\n    <li>Jasmine</li>\n    <li>Sunflower</li>\n    <li>Lily</li>\n  </ul>\n  <h3>5 Fruits</h3>\n  <ol>\n    <li>Mango</li>\n    <li>Apple</li>\n    <li>Banana</li>\n    <li>Orange</li>\n    <li>Grapes</li>\n  </ol>\n</body>\n</html>" },
+          { id: "p1_q8_2", group: "A", text: "Q.8.A (2): Write HTML code to accept name of doctor, Date and time of appointment using form.", modelAns: "<!DOCTYPE html>\n<html>\n<head><title>Doctor Appointment Form</title></head>\n<body>\n  <form>\n    Name of Doctor: <input type=\"text\" name=\"doctor\"><br><br>\n    Date of Appointment: <input type=\"date\" name=\"date\"><br><br>\n    Time of Appointment: <input type=\"time\" name=\"time\"><br><br>\n    <input type=\"submit\" value=\"Submit\">\n  </form>\n</body>\n</html>" },
+          { id: "p1_q8_3", group: "B", text: "Q.8.B (1): Write event driven program in JavaScript to accept height and base from the user and find area of triangle.", modelAns: "<!DOCTYPE html>\n<html>\n<head>\n<title>Area of Triangle</title>\n<script type=\"text/javascript\">\nfunction areaTriangle() {\n  var b = parseFloat(frm1.base.value);\n  var h = parseFloat(frm1.height.value);\n  var area = 0.5 * b * h;\n  document.write(\"Area of triangle = \" + area);\n}\n<\/script>\n</head>\n<body>\n  <form name=\"frm1\">\n    Base: <input type=\"text\" name=\"base\"><br><br>\n    Height: <input type=\"text\" name=\"height\"><br><br>\n    <input type=\"button\" value=\"Calculate Area\" onclick=\"areaTriangle()\">\n  </form>\n</body>\n</html>" },
+          { id: "p1_q8_4", group: "B", text: "Q.8.B (2): Write event driven program in JavaScript to display multiplication table of 7.", modelAns: "<!DOCTYPE html>\n<html>\n<head>\n<title>Table of 7</title>\n<script type=\"text/javascript\">\nfunction tableSeven() {\n  for (var i = 1; i <= 10; i++) {\n    document.write(\"7 x \" + i + \" = \" + (7 * i) + \"<br>\");\n  }\n}\n<\/script>\n</head>\n<body>\n  <form name=\"frm2\">\n    <input type=\"button\" value=\"Show Table of 7\" onclick=\"tableSeven()\">\n  </form>\n</body>\n</html>" }
         ]
       },
       {
@@ -757,10 +851,10 @@
           { id: "p2_q7_8", text: "8) Differentiate between Traditional Commerce and E-Commerce (any two points).", modelAns: "• Scope & Availability: Traditional commerce is limited to a local area and fixed business hours; E-Commerce has global reach and operates 24/7.\n• Interaction & Cost: Traditional commerce relies on face-to-face interaction and physical store overhead; E-Commerce is screen-to-face with lower operational cost." }
         ],
         q8: [
-          { id: "p2_q8_1", text: "Q.8.A (1): Write an HTML5 program using Internal CSS to display a styled Course Details table (Course Name, Duration, Fees) with a centered heading, light background color, and an embedded HTML5 audio player with controls.", modelAns: "<!DOCTYPE html>\n<html>\n<head>\n<title>Course Details</title>\n<style>\n  body { background-color: #f0f9ff; font-family: Arial; text-align: center; }\n  h1 { color: #1e3a8a; text-decoration: underline; }\n  table { margin: auto; border-collapse: collapse; width: 60%; background-color: white; }\n  th, td { border: 1.5px solid #1e3a8a; padding: 10px; }\n  th { background-color: #1e3a8a; color: white; }\n</style>\n</head>\n<body>\n  <h1>Junior College IT Courses</h1>\n  <table>\n    <tr><th>Course Name</th><th>Duration</th><th>Fees</th></tr>\n    <tr><td>HTML5 &amp; CSS</td><td>2 Months</td><td>Rs. 3,000</td></tr>\n    <tr><td>JavaScript</td><td>2 Months</td><td>Rs. 3,500</td></tr>\n    <tr><td>PHP &amp; MySQL</td><td>3 Months</td><td>Rs. 4,500</td></tr>\n  </table><br>\n  <audio controls>\n    <source src=\"intro.mp3\" type=\"audio/mpeg\">\n    Your browser does not support the audio element.\n  </audio>\n</body>\n</html>" },
-          { id: "p2_q8_2", text: "Q.8.A (2): Design a web page in HTML5 with Internal CSS to create a Customer Feedback Form accepting Customer Name, Email ID, Mobile Number, Rating (range 1 to 5), Comments (textarea), and Submit button.", modelAns: "<!DOCTYPE html>\n<html>\n<head>\n<title>Customer Feedback Form</title>\n<style>\n  body { background-color: #f8fafc; font-family: Arial; }\n  h1 { text-align: center; color: #0f766e; }\n  form { background-color: white; border: 2px solid #0f766e; padding: 18px; width: 400px; margin: auto; }\n</style>\n</head>\n<body>\n  <h1>Customer Feedback Form</h1>\n  <form name=\"fbForm\">\n    Customer Name: <input type=\"text\" name=\"cname\" required><br><br>\n    Email ID: <input type=\"email\" name=\"email\" required><br><br>\n    Mobile No: <input type=\"tel\" name=\"mob\" pattern=\"[0-9]{10}\" required><br><br>\n    Rating (1-5): <input type=\"range\" name=\"rate\" min=\"1\" max=\"5\"><br><br>\n    Comments:<br>\n    <textarea name=\"msg\" rows=\"3\" cols=\"35\"></textarea><br><br>\n    <input type=\"submit\" value=\"Submit Feedback\">\n  </form>\n</body>\n</html>" },
-          { id: "p2_q8_3", text: "Q.8.B (1): Write an event-driven JavaScript program to accept a string from the user and check whether the entered string is a Palindrome or not when a button is clicked.", modelAns: "<!DOCTYPE html>\n<html>\n<head>\n<title>Palindrome Checker</title>\n<script type=\"text/javascript\">\nfunction checkPalindrome() {\n  var str = form1.t1.value.toLowerCase();\n  var rev = \"\";\n  for (var i = str.length - 1; i >= 0; i--) {\n    rev = rev + str.charAt(i);\n  }\n  if (str == rev) {\n    alert(form1.t1.value + \" is a Palindrome string.\");\n  } else {\n    alert(form1.t1.value + \" is NOT a Palindrome string.\");\n  }\n}\n<\/script>\n</head>\n<body>\n  <h2>Check Palindrome String</h2>\n  <form name=\"form1\">\n    Enter String: <input type=\"text\" name=\"t1\"><br><br>\n    <input type=\"button\" value=\"Check Palindrome\" onClick=\"checkPalindrome()\">\n  </form>\n</body>\n</html>" },
-          { id: "p2_q8_4", text: "Q.8.B (2): Write an event-driven JavaScript program to accept a number from the user and display its factorial on click of a button.", modelAns: "<!DOCTYPE html>\n<html>\n<head>\n<title>Factorial Calculator</title>\n<script type=\"text/javascript\">\nfunction findFactorial() {\n  var n = parseInt(form1.t1.value);\n  var fact = 1;\n  for (var i = 1; i <= n; i++) {\n    fact = fact * i;\n  }\n  alert(\"Factorial of \" + n + \" = \" + fact);\n}\n<\/script>\n</head>\n<body>\n  <h2>Find Factorial of a Number</h2>\n  <form name=\"form1\">\n    Enter Number: <input type=\"text\" name=\"t1\"><br><br>\n    <input type=\"button\" value=\"Calculate Factorial\" onClick=\"findFactorial()\">\n  </form>\n</body>\n</html>" }
+          { id: "p2_q8_1", group: "A", text: "Q.8.A (1): Write an HTML5 program using Internal CSS to display a styled Course Details table (Course Name, Duration, Fees) with a centered heading, light background color, and an embedded HTML5 audio player with controls.", modelAns: "<!DOCTYPE html>\n<html>\n<head>\n<title>Course Details</title>\n<style>\n  body { background-color: #f0f9ff; font-family: Arial; text-align: center; }\n  h1 { color: #1e3a8a; text-decoration: underline; }\n  table { margin: auto; border-collapse: collapse; width: 60%; background-color: white; }\n  th, td { border: 1.5px solid #1e3a8a; padding: 10px; }\n  th { background-color: #1e3a8a; color: white; }\n</style>\n</head>\n<body>\n  <h1>Junior College IT Courses</h1>\n  <table>\n    <tr><th>Course Name</th><th>Duration</th><th>Fees</th></tr>\n    <tr><td>HTML5 &amp; CSS</td><td>2 Months</td><td>Rs. 3,000</td></tr>\n    <tr><td>JavaScript</td><td>2 Months</td><td>Rs. 3,500</td></tr>\n    <tr><td>PHP &amp; MySQL</td><td>3 Months</td><td>Rs. 4,500</td></tr>\n  </table><br>\n  <audio controls>\n    <source src=\"intro.mp3\" type=\"audio/mpeg\">\n    Your browser does not support the audio element.\n  </audio>\n</body>\n</html>" },
+          { id: "p2_q8_2", group: "A", text: "Q.8.A (2): Design a web page in HTML5 with Internal CSS to create a Customer Feedback Form accepting Customer Name, Email ID, Mobile Number, Rating (range 1 to 5), Comments (textarea), and Submit button.", modelAns: "<!DOCTYPE html>\n<html>\n<head>\n<title>Customer Feedback Form</title>\n<style>\n  body { background-color: #f8fafc; font-family: Arial; }\n  h1 { text-align: center; color: #0f766e; }\n  form { background-color: white; border: 2px solid #0f766e; padding: 18px; width: 400px; margin: auto; }\n</style>\n</head>\n<body>\n  <h1>Customer Feedback Form</h1>\n  <form name=\"fbForm\">\n    Customer Name: <input type=\"text\" name=\"cname\" required><br><br>\n    Email ID: <input type=\"email\" name=\"email\" required><br><br>\n    Mobile No: <input type=\"tel\" name=\"mob\" pattern=\"[0-9]{10}\" required><br><br>\n    Rating (1-5): <input type=\"range\" name=\"rate\" min=\"1\" max=\"5\"><br><br>\n    Comments:<br>\n    <textarea name=\"msg\" rows=\"3\" cols=\"35\"></textarea><br><br>\n    <input type=\"submit\" value=\"Submit Feedback\">\n  </form>\n</body>\n</html>" },
+          { id: "p2_q8_3", group: "B", text: "Q.8.B (1): Write an event-driven JavaScript program to accept a string from the user and check whether the entered string is a Palindrome or not when a button is clicked.", modelAns: "<!DOCTYPE html>\n<html>\n<head>\n<title>Palindrome Checker</title>\n<script type=\"text/javascript\">\nfunction checkPalindrome() {\n  var str = form1.t1.value.toLowerCase();\n  var rev = \"\";\n  for (var i = str.length - 1; i >= 0; i--) {\n    rev = rev + str.charAt(i);\n  }\n  if (str == rev) {\n    alert(form1.t1.value + \" is a Palindrome string.\");\n  } else {\n    alert(form1.t1.value + \" is NOT a Palindrome string.\");\n  }\n}\n<\/script>\n</head>\n<body>\n  <h2>Check Palindrome String</h2>\n  <form name=\"form1\">\n    Enter String: <input type=\"text\" name=\"t1\"><br><br>\n    <input type=\"button\" value=\"Check Palindrome\" onClick=\"checkPalindrome()\">\n  </form>\n</body>\n</html>" },
+          { id: "p2_q8_4", group: "B", text: "Q.8.B (2): Write an event-driven JavaScript program to accept a number from the user and display its factorial on click of a button.", modelAns: "<!DOCTYPE html>\n<html>\n<head>\n<title>Factorial Calculator</title>\n<script type=\"text/javascript\">\nfunction findFactorial() {\n  var n = parseInt(form1.t1.value);\n  var fact = 1;\n  for (var i = 1; i <= n; i++) {\n    fact = fact * i;\n  }\n  alert(\"Factorial of \" + n + \" = \" + fact);\n}\n<\/script>\n</head>\n<body>\n  <h2>Find Factorial of a Number</h2>\n  <form name=\"form1\">\n    Enter Number: <input type=\"text\" name=\"t1\"><br><br>\n    <input type=\"button\" value=\"Calculate Factorial\" onClick=\"findFactorial()\">\n  </form>\n</body>\n</html>" }
         ]
       }
     ];
@@ -777,9 +871,17 @@
     let records = [];
     let pendingConfirmCallback = null;
 
-    // Evaluation modal state
+    // MSBSHSE Question Palette State
+    let paletteVisible = true;
+    let visitedQIds = new Set();
+    let reviewQIds = new Set();
+    let currentQId = null;
+    let activeSectionKey = "q1";
+
+    // Evaluation Modal + Auto-Sum Rubric State
     let activeEvalIndex = -1;
     let evalFilterMode = "all"; // 'all' | 'attempted'
+    let activeRubric = { q7: {}, q8a: {}, q8b: {} };
 
     function getAllPapers() {
       return [...EXAM_PAPERS, ...customPapers];
@@ -796,6 +898,11 @@
       return "";
     }
 
+    function generateSessionId() {
+      const rand4 = Math.floor(1000 + Math.random() * 9000);
+      return `S_${Date.now()}_${rand4}`;
+    }
+
     function formatScore(num) {
       const n = Number(num) || 0;
       return Number.isInteger(n) ? String(n) : String(Number(n.toFixed(1)));
@@ -806,6 +913,7 @@
     // =========================================================================
     document.addEventListener("DOMContentLoaded", () => {
       initTheme();
+      initPalettePreference();
       loadCustomPapers();
       renderPaperSelectorCards();
       populatePaperFilter();
@@ -825,7 +933,6 @@
         closeConfirmModal();
       });
 
-      // Allow Escape key to close open modals
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           closeAdminModal();
@@ -850,6 +957,27 @@
       const isDark = document.documentElement.classList.toggle("dark");
       localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
       document.getElementById("theme-icon").textContent = isDark ? "☀️" : "🌙";
+    }
+
+    function initPalettePreference() {
+      const saved = localStorage.getItem(PALETTE_PREF_KEY);
+      paletteVisible = saved === null ? true : saved === "true";
+      applyPaletteVisibilityUI();
+    }
+
+    function togglePaletteVisibility() {
+      paletteVisible = !paletteVisible;
+      localStorage.setItem(PALETTE_PREF_KEY, String(paletteVisible));
+      applyPaletteVisibilityUI();
+    }
+
+    function applyPaletteVisibilityUI() {
+      const panel = document.getElementById("msbshse-palette-panel");
+      const label = document.getElementById("palette-toggle-label");
+      const icon = document.getElementById("palette-toggle-icon");
+      if (panel) panel.classList.toggle("hidden", !paletteVisible);
+      if (label) label.textContent = paletteVisible ? "Hide Palette" : "Show Palette";
+      if (icon) icon.textContent = paletteVisible ? "🙈" : "🗂️";
     }
 
     function showToast(msg) {
@@ -887,34 +1015,28 @@
       document.body.removeChild(ta);
     }
 
-    // Safely parse subjectiveAnswers whether stored as JSON string or object
-    function parseSubjectiveAnswers(raw) {
-      if (!raw) return { hasData: false, answers: {}, attemptedCount: 0 };
-      let obj = null;
-      if (typeof raw === "string") {
-        const trimmed = raw.trim();
-        if (!trimmed) return { hasData: false, answers: {}, attemptedCount: 0 };
-        try {
-          obj = JSON.parse(trimmed);
-        } catch {
-          return { hasData: false, answers: {}, attemptedCount: 0 };
-        }
-      } else if (typeof raw === "object") {
-        obj = raw;
+    // Safely parse JSON strings or objects
+    function safeParseJSON(raw, fallback) {
+      if (!raw) return fallback;
+      if (typeof raw === "object") return raw;
+      try {
+        const parsed = JSON.parse(String(raw));
+        return parsed && typeof parsed === "object" ? parsed : fallback;
+      } catch {
+        return fallback;
       }
-      if (!obj || typeof obj !== "object" || Array.isArray(obj)) {
+    }
+
+    function parseSubjectiveAnswers(raw) {
+      const obj = safeParseJSON(raw, null);
+      if (!obj || Array.isArray(obj)) {
         return { hasData: false, answers: {}, attemptedCount: 0 };
       }
       const keys = Object.keys(obj);
       const attemptedCount = keys.filter(k => String(obj[k] || "").trim().length > 0).length;
-      return {
-        hasData: keys.length > 0,
-        answers: obj,
-        attemptedCount
-      };
+      return { hasData: keys.length > 0, answers: obj, attemptedCount };
     }
 
-    // Resolve paper definition from a student's saved paper name or id
     function findPaperByRecord(rec) {
       const all = getAllPapers();
       const target = String(rec.paper || "").trim().toLowerCase();
@@ -928,8 +1050,13 @@
       );
     }
 
+    function parseAttemptNumber(attemptStr) {
+      const m = String(attemptStr || "").match(/(\d+)/);
+      return m ? parseInt(m[1], 10) : 1;
+    }
+
     // =========================================================================
-    // 4. PAPER SELECTOR & EXAM RENDERING
+    // 4. PAPER SELECTOR, EXAM RENDERING & MSBSHSE QUESTION PALETTE
     // =========================================================================
     function loadCustomPapers() {
       try {
@@ -981,6 +1108,19 @@
       return allPapers.find(p => p.id === selectedPaperId) || allPapers[0];
     }
 
+    // Compute Attempt # for a new sitting (checks existing local records for same Roll No + Paper)
+    function computeNextAttemptLabel(rollNo, paperLabel) {
+      const normRoll = String(rollNo || "").trim().toLowerCase();
+      const normPaper = String(paperLabel || "").trim().toLowerCase();
+      const prior = records.filter(r =>
+        String(r.rollNo || "").trim().toLowerCase() === normRoll &&
+        String(r.paper || "").trim().toLowerCase() === normPaper
+      );
+      if (prior.length === 0) return "Attempt #1";
+      const maxNum = prior.reduce((acc, r) => Math.max(acc, parseAttemptNumber(r.attempt)), 0);
+      return `Attempt #${Math.max(prior.length, maxNum) + 1}`;
+    }
+
     function handleStartExam(e) {
       e.preventDefault();
       const name = document.getElementById("student-name").value.trim();
@@ -989,7 +1129,12 @@
 
       const paper = getActivePaper();
       const paperLabel = paper.shortName || paper.title;
+      const sessionId = generateSessionId();
+      const attemptLabel = computeNextAttemptLabel(roll, paperLabel);
+
       currentStudent = {
+        sessionId,
+        attempt: attemptLabel,
         studentName: name,
         rollNo: roll,
         paperId: paper.id,
@@ -997,7 +1142,14 @@
         joinedAt: new Date().toLocaleString()
       };
 
-      // Log "Joined / In Progress" locally & sync to Google Sheet
+      // Reset Palette State for fresh sitting
+      visitedQIds = new Set();
+      reviewQIds = new Set();
+      currentQId = paper.q1 && paper.q1[0] ? paper.q1[0].id : null;
+      if (currentQId) visitedQIds.add(currentQId);
+      activeSectionKey = "q1";
+
+      // Log "Joined / In Progress" locally & sync to Google Sheet with unique sessionId
       const joinRecord = {
         timestamp: currentStudent.joinedAt,
         rollNo: roll,
@@ -1009,22 +1161,44 @@
         total: 0,
         percentage: "0%",
         grade: "-",
-        subjectiveAnswers: ""
+        subjectiveAnswers: "",
+        attempt: attemptLabel,
+        rubricJSON: "{}",
+        sessionId
       };
       upsertLocalRecord(joinRecord);
       syncRecordToSheet(joinRecord);
 
       renderExamQuestions(paper);
+      applyPaletteVisibilityUI();
       switchView("view-exam");
+
       document.getElementById("exam-progress-bar").classList.remove("hidden");
       document.getElementById("progress-student-label").textContent = `${name} (Roll: ${roll}) • ${paperLabel}`;
       document.getElementById("exam-paper-badge").textContent = paperLabel;
       document.getElementById("exam-paper-title").textContent = paper.title;
       document.getElementById("exam-student-meta").textContent = `Candidate: ${name} • Roll No: ${roll}`;
 
+      const attBadge = document.getElementById("exam-attempt-badge");
+      attBadge.textContent = attemptLabel;
+      attBadge.classList.remove("hidden");
+      attBadge.className = parseAttemptNumber(attemptLabel) > 1
+        ? "inline-block px-2.5 py-0.5 rounded-md bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 text-xs font-extrabold"
+        : "inline-block px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold";
+
       startExamTimer();
-      updateProgressCounter();
+      refreshPaletteAndProgress();
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Build review button HTML for every question card
+    function reviewBtnHTML(qid) {
+      return `
+        <button type="button" id="revbtn-${escapeHTML(qid)}" onclick="toggleReviewQuestion('${escapeHTML(qid)}')"
+          class="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-purple-500 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition shrink-0">
+          ★ Review
+        </button>
+      `;
     }
 
     function renderExamQuestions(paper) {
@@ -1033,16 +1207,20 @@
 
       // Q.1 Fill in the blanks
       html += `
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div id="sec-q1" class="scroll-mt-exam bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
           <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3 gap-2">
             <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Q.1. Fill in the blanks with appropriate words</h3>
             <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold shrink-0">10 Marks</span>
           </div>
           <div class="space-y-3.5">
             ${(paper.q1 || []).map((q, i) => `
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800">
-                <p class="text-sm font-medium text-slate-800 dark:text-slate-200 mb-2">${i + 1}) ${escapeHTML(q.text)}</p>
-                <input type="text" name="${escapeHTML(q.id)}" oninput="updateProgressCounter()" placeholder="Type your answer..."
+              <div id="qcard-${escapeHTML(q.id)}" onclick="markQuestionCurrent('${escapeHTML(q.id)}', 'q1')"
+                class="scroll-mt-exam p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 transition">
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <p class="text-sm font-medium text-slate-800 dark:text-slate-200">${i + 1}) ${escapeHTML(q.text)}</p>
+                  ${reviewBtnHTML(q.id)}
+                </div>
+                <input type="text" name="${escapeHTML(q.id)}" onfocus="markQuestionCurrent('${escapeHTML(q.id)}', 'q1')" oninput="refreshPaletteAndProgress()" placeholder="Type your answer..."
                   class="w-full sm:w-80 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               </div>
             `).join("")}
@@ -1052,22 +1230,26 @@
 
       // Q.2 True or False
       html += `
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div id="sec-q2" class="scroll-mt-exam bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
           <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3 gap-2">
             <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Q.2. State whether the following statements are True or False</h3>
             <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold shrink-0">10 Marks</span>
           </div>
           <div class="space-y-3">
             ${(paper.q2 || []).map((q, i) => `
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <p class="text-sm font-medium text-slate-800 dark:text-slate-200">${i + 1}) ${escapeHTML(q.text)}</p>
-                <div class="flex items-center gap-3 shrink-0">
-                  <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 cursor-pointer text-xs font-bold">
-                    <input type="radio" name="${escapeHTML(q.id)}" value="True" onchange="updateProgressCounter()" class="accent-emerald-600" />
+              <div id="qcard-${escapeHTML(q.id)}" onclick="markQuestionCurrent('${escapeHTML(q.id)}', 'q2')"
+                class="scroll-mt-exam p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 space-y-2.5 transition">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="text-sm font-medium text-slate-800 dark:text-slate-200">${i + 1}) ${escapeHTML(q.text)}</p>
+                  ${reviewBtnHTML(q.id)}
+                </div>
+                <div class="flex items-center gap-3">
+                  <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 cursor-pointer text-xs font-bold">
+                    <input type="radio" name="${escapeHTML(q.id)}" value="True" onchange="markQuestionCurrent('${escapeHTML(q.id)}', 'q2'); refreshPaletteAndProgress();" class="accent-emerald-600" />
                     <span>True</span>
                   </label>
-                  <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 cursor-pointer text-xs font-bold">
-                    <input type="radio" name="${escapeHTML(q.id)}" value="False" onchange="updateProgressCounter()" class="accent-emerald-600" />
+                  <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 cursor-pointer text-xs font-bold">
+                    <input type="radio" name="${escapeHTML(q.id)}" value="False" onchange="markQuestionCurrent('${escapeHTML(q.id)}', 'q2'); refreshPaletteAndProgress();" class="accent-emerald-600" />
                     <span>False</span>
                   </label>
                 </div>
@@ -1079,19 +1261,23 @@
 
       // Q.3 Single Choice MCQ
       html += `
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div id="sec-q3" class="scroll-mt-exam bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
           <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3 gap-2">
             <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Q.3. Multiple Choice Questions (Select ONE correct answer)</h3>
             <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold shrink-0">10 Marks</span>
           </div>
           <div class="space-y-4">
             ${(paper.q3 || []).map((q, i) => `
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800">
-                <p class="text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2.5">${i + 1}) ${escapeHTML(q.text)}</p>
+              <div id="qcard-${escapeHTML(q.id)}" onclick="markQuestionCurrent('${escapeHTML(q.id)}', 'q3')"
+                class="scroll-mt-exam p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 transition">
+                <div class="flex items-start justify-between gap-2 mb-2.5">
+                  <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">${i + 1}) ${escapeHTML(q.text)}</p>
+                  ${reviewBtnHTML(q.id)}
+                </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   ${(q.options || []).map((opt, oi) => `
                     <label class="flex items-center gap-2 p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 cursor-pointer text-xs sm:text-sm hover:border-emerald-500">
-                      <input type="radio" name="${escapeHTML(q.id)}" value="${oi}" onchange="updateProgressCounter()" class="accent-emerald-600" />
+                      <input type="radio" name="${escapeHTML(q.id)}" value="${oi}" onchange="markQuestionCurrent('${escapeHTML(q.id)}', 'q3'); refreshPaletteAndProgress();" class="accent-emerald-600" />
                       <span>(${String.fromCharCode(97 + oi)}) ${escapeHTML(opt)}</span>
                     </label>
                   `).join("")}
@@ -1104,19 +1290,23 @@
 
       // Q.4 Two Correct Answers
       html += `
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div id="sec-q4" class="scroll-mt-exam bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
           <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3 gap-2">
             <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Q.4. Multiple Choice Questions (Select TWO correct answers)</h3>
             <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold shrink-0">20 Marks</span>
           </div>
           <div class="space-y-4">
             ${(paper.q4 || []).map((q, i) => `
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800">
-                <p class="text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2.5">${i + 1}) ${escapeHTML(q.text)}</p>
+              <div id="qcard-${escapeHTML(q.id)}" onclick="markQuestionCurrent('${escapeHTML(q.id)}', 'q4')"
+                class="scroll-mt-exam p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 transition">
+                <div class="flex items-start justify-between gap-2 mb-2.5">
+                  <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">${i + 1}) ${escapeHTML(q.text)}</p>
+                  ${reviewBtnHTML(q.id)}
+                </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   ${(q.options || []).map((opt, oi) => `
                     <label class="flex items-center gap-2 p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 cursor-pointer text-xs sm:text-sm hover:border-emerald-500">
-                      <input type="checkbox" name="${escapeHTML(q.id)}" value="${oi}" onchange="limitCheckboxes(this, 2); updateProgressCounter();" class="accent-emerald-600" />
+                      <input type="checkbox" name="${escapeHTML(q.id)}" value="${oi}" onchange="limitCheckboxes(this, 2); markQuestionCurrent('${escapeHTML(q.id)}', 'q4'); refreshPaletteAndProgress();" class="accent-emerald-600" />
                       <span>(${String.fromCharCode(97 + oi)}) ${escapeHTML(opt)}</span>
                     </label>
                   `).join("")}
@@ -1129,19 +1319,23 @@
 
       // Q.5 Three Correct Answers
       html += `
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div id="sec-q5" class="scroll-mt-exam bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
           <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3 gap-2">
             <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Q.5. Multiple Choice Questions (Select THREE correct answers)</h3>
             <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold shrink-0">06 Marks</span>
           </div>
           <div class="space-y-4">
             ${(paper.q5 || []).map((q, i) => `
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800">
-                <p class="text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2.5">${i + 1}) ${escapeHTML(q.text)}</p>
+              <div id="qcard-${escapeHTML(q.id)}" onclick="markQuestionCurrent('${escapeHTML(q.id)}', 'q5')"
+                class="scroll-mt-exam p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 transition">
+                <div class="flex items-start justify-between gap-2 mb-2.5">
+                  <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">${i + 1}) ${escapeHTML(q.text)}</p>
+                  ${reviewBtnHTML(q.id)}
+                </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   ${(q.options || []).map((opt, oi) => `
                     <label class="flex items-center gap-2 p-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 cursor-pointer text-xs sm:text-sm hover:border-emerald-500">
-                      <input type="checkbox" name="${escapeHTML(q.id)}" value="${oi}" onchange="limitCheckboxes(this, 3); updateProgressCounter();" class="accent-emerald-600" />
+                      <input type="checkbox" name="${escapeHTML(q.id)}" value="${oi}" onchange="limitCheckboxes(this, 3); markQuestionCurrent('${escapeHTML(q.id)}', 'q5'); refreshPaletteAndProgress();" class="accent-emerald-600" />
                       <span>(${String.fromCharCode(97 + oi)}) ${escapeHTML(opt)}</span>
                     </label>
                   `).join("")}
@@ -1154,17 +1348,21 @@
 
       // Q.6 Match the Following
       html += `
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div id="sec-q6" class="scroll-mt-exam bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
           <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3 gap-2">
             <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Q.6. Match the Following</h3>
             <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold shrink-0">04 Marks</span>
           </div>
           <div class="space-y-3">
             ${(paper.q6 || []).map(q => `
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">${escapeHTML(q.left)}</span>
-                <select name="${escapeHTML(q.id)}" onchange="updateProgressCounter()"
-                  class="w-full sm:w-72 px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm">
+              <div id="qcard-${escapeHTML(q.id)}" onclick="markQuestionCurrent('${escapeHTML(q.id)}', 'q6')"
+                class="scroll-mt-exam p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 space-y-2.5 transition">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-sm font-semibold text-slate-800 dark:text-slate-200">${escapeHTML(q.left)}</span>
+                  ${reviewBtnHTML(q.id)}
+                </div>
+                <select name="${escapeHTML(q.id)}" onfocus="markQuestionCurrent('${escapeHTML(q.id)}', 'q6')" onchange="refreshPaletteAndProgress()"
+                  class="w-full sm:w-80 px-3 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm">
                   <option value="">-- Select Matching Column B --</option>
                   ${(q.options || []).map((opt, oi) => `<option value="${oi}">${escapeHTML(opt)}</option>`).join("")}
                 </select>
@@ -1176,16 +1374,20 @@
 
       // Q.7 Answer in Brief
       html += `
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div id="sec-q7" class="scroll-mt-exam bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
           <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3 gap-2">
             <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Q.7. Answer in Brief (Attempt ANY FIVE)</h3>
             <span class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold shrink-0">10 Marks (Teacher Graded)</span>
           </div>
           <div class="space-y-4">
             ${(paper.q7 || []).map(q => `
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800">
-                <p class="text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2">${escapeHTML(q.text)}</p>
-                <textarea name="${escapeHTML(q.id)}" rows="3" placeholder="Write your brief answer here..."
+              <div id="qcard-${escapeHTML(q.id)}" onclick="markQuestionCurrent('${escapeHTML(q.id)}', 'q7')"
+                class="scroll-mt-exam p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 transition">
+                <div class="flex items-start justify-between gap-2 mb-2">
+                  <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">${escapeHTML(q.text)}</p>
+                  ${reviewBtnHTML(q.id)}
+                </div>
+                <textarea name="${escapeHTML(q.id)}" rows="3" onfocus="markQuestionCurrent('${escapeHTML(q.id)}', 'q7')" oninput="refreshPaletteAndProgress()" placeholder="Write your brief answer here..."
                   class="w-full px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
               </div>
             `).join("")}
@@ -1193,19 +1395,46 @@
         </div>
       `;
 
-      // Q.8 Coding Programs
+      // Q.8 Coding Programs WITH BUILT-IN SANDBOXED LIVE CODE RUNNER
       html += `
-        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div id="sec-q8" class="scroll-mt-exam bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
           <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3 gap-2">
             <h3 class="text-base font-extrabold text-slate-900 dark:text-white">Q.8. Write HTML5 &amp; JavaScript Programs (Attempt ANY ONE from A &amp; ANY ONE from B)</h3>
             <span class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-xs font-bold shrink-0">10 Marks (Teacher Graded)</span>
           </div>
           <div class="space-y-4">
             ${(paper.q8 || []).map(q => `
-              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-800">
-                <p class="text-sm font-semibold text-slate-800 dark:text-slate-200 mb-2">${escapeHTML(q.text)}</p>
-                <textarea name="${escapeHTML(q.id)}" rows="5" placeholder="Write your HTML / JavaScript code here..."
-                  class="w-full px-3.5 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+              <div id="qcard-${escapeHTML(q.id)}" onclick="markQuestionCurrent('${escapeHTML(q.id)}', 'q8')"
+                class="scroll-mt-exam p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-800 space-y-2.5 transition">
+                <div class="flex items-start justify-between gap-2">
+                  <p class="text-sm font-semibold text-slate-800 dark:text-slate-200">${escapeHTML(q.text)}</p>
+                  ${reviewBtnHTML(q.id)}
+                </div>
+                <textarea id="code-input-${escapeHTML(q.id)}" name="${escapeHTML(q.id)}" rows="6" onfocus="markQuestionCurrent('${escapeHTML(q.id)}', 'q8')" oninput="refreshPaletteAndProgress()" placeholder="Write your HTML5 / CSS / JavaScript code here..."
+                  class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                <!-- Student Live Code Runner Toolbar -->
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="runStudentExamCode('${escapeHTML(q.id)}')"
+                    class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5">
+                    <span>▶</span>
+                    <span>Run Code</span>
+                  </button>
+                  <button type="button" onclick="clearCodePreview('preview-wrap-${escapeHTML(q.id)}', 'preview-frame-${escapeHTML(q.id)}')"
+                    class="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-bold transition">
+                    Clear Output
+                  </button>
+                </div>
+                <!-- Sandboxed Live Output Frame -->
+                <div id="preview-wrap-${escapeHTML(q.id)}" class="hidden rounded-xl border border-emerald-300 dark:border-emerald-800 overflow-hidden bg-white shadow-sm">
+                  <div class="px-3 py-1.5 bg-slate-900 text-emerald-300 flex items-center justify-between text-[11px] font-mono font-bold">
+                    <span>⚡ Live Sandboxed Output Preview</span>
+                    <button type="button" onclick="clearCodePreview('preview-wrap-${escapeHTML(q.id)}', 'preview-frame-${escapeHTML(q.id)}')"
+                      class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px]">
+                      Close Preview ✕
+                    </button>
+                  </div>
+                  <iframe id="preview-frame-${escapeHTML(q.id)}" sandbox="allow-scripts allow-modals" class="w-full h-56 bg-white border-0"></iframe>
+                </div>
               </div>
             `).join("")}
           </div>
@@ -1215,43 +1444,215 @@
       container.innerHTML = html;
     }
 
+    // =========================================================================
+    // LIVE CODE RUNNER HELPERS (FOR STUDENTS & TEACHERS)
+    // =========================================================================
+    function runStudentExamCode(qid) {
+      const ta = document.getElementById(`code-input-${qid}`);
+      const code = (ta?.value || "").trim();
+      if (!code) {
+        showToast("Type some HTML or JavaScript code first to run it.");
+        return;
+      }
+      const wrap = document.getElementById(`preview-wrap-${qid}`);
+      const frame = document.getElementById(`preview-frame-${qid}`);
+      if (wrap && frame) {
+        frame.srcdoc = code;
+        wrap.classList.remove("hidden");
+      }
+    }
+
+    function runCodeIntoFrame(codeText, wrapId, frameId) {
+      const code = String(codeText || "").trim();
+      if (!code) {
+        showToast("No code available to run.");
+        return;
+      }
+      const wrap = document.getElementById(wrapId);
+      const frame = document.getElementById(frameId);
+      if (wrap && frame) {
+        frame.srcdoc = code;
+        wrap.classList.remove("hidden");
+      }
+    }
+
+    function clearCodePreview(wrapId, frameId) {
+      const wrap = document.getElementById(wrapId);
+      const frame = document.getElementById(frameId);
+      if (frame) frame.srcdoc = "";
+      if (wrap) wrap.classList.add("hidden");
+    }
+
+    // =========================================================================
+    // MSBSHSE QUESTION PALETTE & SECTION NAVIGATION ENGINE
+    // =========================================================================
+    function isQuestionAnswered(secKey, qid) {
+      if (secKey === "q1") {
+        return ((document.querySelector(`input[name="${qid}"]`)?.value || "").trim().length > 0);
+      }
+      if (secKey === "q2" || secKey === "q3") {
+        return !!document.querySelector(`input[name="${qid}"]:checked`);
+      }
+      if (secKey === "q4" || secKey === "q5") {
+        return document.querySelectorAll(`input[name="${qid}"]:checked`).length > 0;
+      }
+      if (secKey === "q6") {
+        const val = document.querySelector(`select[name="${qid}"]`)?.value;
+        return val !== "" && val !== undefined;
+      }
+      if (secKey === "q7" || secKey === "q8") {
+        return ((document.querySelector(`textarea[name="${qid}"]`)?.value || "").trim().length > 0);
+      }
+      return false;
+    }
+
+    function markQuestionCurrent(qid, secKey) {
+      currentQId = qid;
+      visitedQIds.add(qid);
+      if (secKey) activeSectionKey = secKey;
+      refreshPaletteAndProgress();
+    }
+
+    function toggleReviewQuestion(qid) {
+      if (reviewQIds.has(qid)) {
+        reviewQIds.delete(qid);
+      } else {
+        reviewQIds.add(qid);
+        visitedQIds.add(qid);
+      }
+      refreshPaletteAndProgress();
+    }
+
+    function jumpToSection(secKey) {
+      activeSectionKey = secKey;
+      const el = document.getElementById(`sec-${secKey}`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      refreshPaletteAndProgress();
+    }
+
+    function jumpToQuestion(qid, secKey) {
+      currentQId = qid;
+      visitedQIds.add(qid);
+      activeSectionKey = secKey;
+      const el = document.getElementById(`qcard-${qid}`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      refreshPaletteAndProgress();
+    }
+
+    function refreshPaletteAndProgress() {
+      const paper = getActivePaper();
+      const sections = [
+        { key: "q1", short: "Q.1 Fill Blanks", list: paper.q1 || [] },
+        { key: "q2", short: "Q.2 True/False", list: paper.q2 || [] },
+        { key: "q3", short: "Q.3 MCQ 1", list: paper.q3 || [] },
+        { key: "q4", short: "Q.4 MCQ 2", list: paper.q4 || [] },
+        { key: "q5", short: "Q.5 MCQ 3", list: paper.q5 || [] },
+        { key: "q6", short: "Q.6 Match", list: paper.q6 || [] },
+        { key: "q7", short: "Q.7 Brief", list: paper.q7 || [] },
+        { key: "q8", short: "Q.8 Code", list: paper.q8 || [] }
+      ];
+
+      let totalQ = 0;
+      let countAnswered = 0;
+      let countUnansweredVisited = 0;
+      let countReview = 0;
+      let countNotVisited = 0;
+
+      // 1. Render Section Tabs
+      const tabsHTML = sections.map(sec => {
+        let secAns = 0;
+        sec.list.forEach(q => {
+          if (isQuestionAnswered(sec.key, q.id)) secAns++;
+        });
+        const isActive = activeSectionKey === sec.key;
+        return `
+          <button type="button" onclick="jumpToSection('${sec.key}')"
+            class="px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 flex items-center gap-1.5 border transition ${
+              isActive
+                ? "border-emerald-600 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 shadow-sm"
+                : "border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 text-slate-700 dark:text-slate-300 hover:border-slate-300"
+            }">
+            <span>${sec.short}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[10px] font-mono ${
+              secAns === sec.list.length && sec.list.length > 0
+                ? "bg-emerald-600 text-white"
+                : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200"
+            }">${secAns}/${sec.list.length}</span>
+          </button>
+        `;
+      }).join("");
+      document.getElementById("section-tabs-container").innerHTML = tabsHTML;
+
+      // 2. Render Palette Buttons & Update Review Button States
+      const paletteHTML = sections.map(sec => {
+        const btns = sec.list.map((q, idx) => {
+          totalQ++;
+          const answered = isQuestionAnswered(sec.key, q.id);
+          const reviewed = reviewQIds.has(q.id);
+          const visited = visitedQIds.has(q.id);
+          const isCurrent = currentQId === q.id;
+
+          if (reviewed) countReview++;
+          if (answered) countAnswered++;
+          else if (visited) countUnansweredVisited++;
+          else countNotVisited++;
+
+          // Sync Review button style inside the question card
+          const rBtn = document.getElementById(`revbtn-${q.id}`);
+          if (rBtn) {
+            rBtn.className = reviewed
+              ? "px-2.5 py-1 rounded-lg border border-purple-600 bg-purple-600 text-white text-[11px] font-bold transition shrink-0"
+              : "px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-purple-500 text-[11px] font-bold text-slate-600 dark:text-slate-300 transition shrink-0";
+            rBtn.textContent = reviewed ? "★ Marked" : "★ Review";
+          }
+
+          // Determine palette button color
+          let colorCls = "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-300 dark:border-slate-700";
+          if (reviewed) {
+            colorCls = "bg-purple-600 text-white border-purple-700";
+          } else if (answered) {
+            colorCls = "bg-emerald-500 text-white border-emerald-600";
+          } else if (visited) {
+            colorCls = "bg-rose-500 text-white border-rose-600";
+          }
+
+          const currentRing = isCurrent ? " ring-2 ring-amber-400 ring-offset-1 dark:ring-offset-slate-900 scale-105" : "";
+          return `
+            <button type="button" onclick="jumpToQuestion('${escapeHTML(q.id)}', '${sec.key}')"
+              class="w-8 h-8 rounded-lg border text-xs font-mono font-bold flex items-center justify-center transition ${colorCls}${currentRing}">
+              ${idx + 1}
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <div>
+            <p class="text-[11px] font-extrabold text-slate-600 dark:text-slate-400 mb-1.5">${sec.short} (${sec.list.length})</p>
+            <div class="flex flex-wrap gap-1.5">${btns}</div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("palette-buttons-container").innerHTML = paletteHTML;
+
+      // 3. Update Live Legend, Footer & Sticky Progress Bar
+      document.getElementById("leg-answered").textContent = String(countAnswered);
+      document.getElementById("leg-unanswered").textContent = String(countUnansweredVisited);
+      document.getElementById("leg-review").textContent = String(countReview);
+      document.getElementById("leg-notvisited").textContent = String(countNotVisited);
+      document.getElementById("pal-sum-answered").textContent = `${countAnswered}/${totalQ}`;
+      document.getElementById("pal-sum-review").textContent = String(countReview);
+
+      document.getElementById("progress-count-label").textContent = `${countAnswered}/${totalQ} Answered`;
+      document.getElementById("progress-fill").style.width = totalQ > 0 ? `${Math.round((countAnswered / totalQ) * 100)}%` : "0%";
+    }
+
     function limitCheckboxes(el, maxAllowed) {
       const group = document.querySelectorAll(`input[name="${el.name}"]:checked`);
       if (group.length > maxAllowed) {
         el.checked = false;
         showToast(`You can select at most ${maxAllowed} options for this question.`);
       }
-    }
-
-    function updateProgressCounter() {
-      const paper = getActivePaper();
-      let answered = 0;
-      const totalObj = (paper.q1?.length || 0) + (paper.q2?.length || 0) + (paper.q3?.length || 0) +
-                       (paper.q4?.length || 0) + (paper.q5?.length || 0) + (paper.q6?.length || 0);
-
-      (paper.q1 || []).forEach(q => {
-        const val = document.querySelector(`input[name="${q.id}"]`)?.value.trim();
-        if (val) answered++;
-      });
-      (paper.q2 || []).forEach(q => {
-        if (document.querySelector(`input[name="${q.id}"]:checked`)) answered++;
-      });
-      (paper.q3 || []).forEach(q => {
-        if (document.querySelector(`input[name="${q.id}"]:checked`)) answered++;
-      });
-      (paper.q4 || []).forEach(q => {
-        if (document.querySelectorAll(`input[name="${q.id}"]:checked`).length > 0) answered++;
-      });
-      (paper.q5 || []).forEach(q => {
-        if (document.querySelectorAll(`input[name="${q.id}"]:checked`).length > 0) answered++;
-      });
-      (paper.q6 || []).forEach(q => {
-        const val = document.querySelector(`select[name="${q.id}"]`)?.value;
-        if (val !== "" && val !== undefined) answered++;
-      });
-
-      document.getElementById("progress-count-label").textContent = `${answered}/${totalObj} Answered`;
-      document.getElementById("progress-fill").style.width = totalObj > 0 ? `${Math.round((answered / totalObj) * 100)}%` : "0%";
     }
 
     function startExamTimer() {
@@ -1278,11 +1679,20 @@
       document.getElementById("submit-box")?.scrollIntoView({ behavior: "smooth" });
     }
 
+    function confirmSubmitExam() {
+      openConfirmModal(
+        "Submit Entire Exam?",
+        "Your objective questions (60 Marks) will be graded immediately and your Q.7 & Q.8 answers will be saved for teacher evaluation. Ready to submit?",
+        () => handleSubmitExam(new Event("submit")),
+        "Yes, Submit Exam"
+      );
+    }
+
     // =========================================================================
     // 5. GRADING, Q.7–8 CAPTURE & PRIVATE RESULT SUBMISSION
     // =========================================================================
     function handleSubmitExam(e) {
-      e.preventDefault();
+      if (e && typeof e.preventDefault === "function") e.preventDefault();
       if (!currentStudent) return;
 
       clearInterval(timerInterval);
@@ -1299,12 +1709,7 @@
         const normUser = userVal.toLowerCase().replace(/\s+/g, " ");
         const ok = (q.ans || []).some(a => String(a).toLowerCase() === normUser);
         if (ok) s1 += 1;
-        reviewItems.push({
-          label: `Q.1 (${i + 1}) ${q.text}`,
-          userAns: userVal || "(Blank)",
-          correctAns: q.ans[0],
-          ok
-        });
+        reviewItems.push({ label: `Q.1 (${i + 1}) ${q.text}`, userAns: userVal || "(Blank)", correctAns: q.ans[0], ok });
       });
 
       // Grade Q.2
@@ -1312,12 +1717,7 @@
         const userVal = document.querySelector(`input[name="${q.id}"]:checked`)?.value || "";
         const ok = userVal === q.ans;
         if (ok) s2 += 1;
-        reviewItems.push({
-          label: `Q.2 (${i + 1}) ${q.text}`,
-          userAns: userVal || "(Not answered)",
-          correctAns: q.ans,
-          ok
-        });
+        reviewItems.push({ label: `Q.2 (${i + 1}) ${q.text}`, userAns: userVal || "(Not answered)", correctAns: q.ans, ok });
       });
 
       // Grade Q.3
@@ -1334,41 +1734,35 @@
         });
       });
 
-      // Grade Q.4 (2 marks each: 1 mark per correct option up to 2 selections)
+      // Grade Q.4 (2 marks each)
       (paper.q4 || []).forEach((q, i) => {
         const selected = Array.from(document.querySelectorAll(`input[name="${q.id}"]:checked`)).map(el => Number(el.value));
         let pts = 0;
         if (selected.length <= 2) {
-          selected.forEach(idx => {
-            if (q.ans.includes(idx)) pts += 1;
-          });
+          selected.forEach(idx => { if (q.ans.includes(idx)) pts += 1; });
         }
         s4 += pts;
-        const ok = pts === 2;
         reviewItems.push({
           label: `Q.4 (${i + 1}) ${q.text}`,
           userAns: selected.length ? selected.map(idx => `(${String.fromCharCode(97 + idx)}) ${q.options[idx]}`).join(", ") : "(Not answered)",
           correctAns: q.ans.map(idx => `(${String.fromCharCode(97 + idx)}) ${q.options[idx]}`).join(", "),
-          ok
+          ok: pts === 2
         });
       });
 
-      // Grade Q.5 (3 marks each: 1 mark per correct option up to 3 selections)
+      // Grade Q.5 (3 marks each)
       (paper.q5 || []).forEach((q, i) => {
         const selected = Array.from(document.querySelectorAll(`input[name="${q.id}"]:checked`)).map(el => Number(el.value));
         let pts = 0;
         if (selected.length <= 3) {
-          selected.forEach(idx => {
-            if (q.ans.includes(idx)) pts += 1;
-          });
+          selected.forEach(idx => { if (q.ans.includes(idx)) pts += 1; });
         }
         s5 += pts;
-        const ok = pts === 3;
         reviewItems.push({
           label: `Q.5 (${i + 1}) ${q.text}`,
           userAns: selected.length ? selected.map(idx => `(${String.fromCharCode(97 + idx)}) ${q.options[idx]}`).join(", ") : "(Not answered)",
           correctAns: q.ans.map(idx => `(${String.fromCharCode(97 + idx)}) ${q.options[idx]}`).join(", "),
-          ok
+          ok: pts === 3
         });
       });
 
@@ -1386,11 +1780,10 @@
         });
       });
 
-      // Capture ALL typed Q.7 & Q.8 answers as { [questionId]: typedText }
+      // Capture ALL typed Q.7 & Q.8 answers
       const subjectiveAnswersObj = {};
       [...(paper.q7 || []), ...(paper.q8 || [])].forEach(q => {
-        const val = (document.querySelector(`textarea[name="${q.id}"]`)?.value || "").trim();
-        subjectiveAnswersObj[q.id] = val;
+        subjectiveAnswersObj[q.id] = (document.querySelector(`textarea[name="${q.id}"]`)?.value || "").trim();
       });
       const subjectiveAnswersJSON = JSON.stringify(subjectiveAnswersObj);
 
@@ -1409,13 +1802,17 @@
         total: objTotal,
         percentage: pct,
         grade,
-        subjectiveAnswers: subjectiveAnswersJSON
+        subjectiveAnswers: subjectiveAnswersJSON,
+        attempt: currentStudent.attempt,
+        rubricJSON: "{}",
+        sessionId: currentStudent.sessionId
       };
 
       upsertLocalRecord(finalRecord);
       syncRecordToSheet(finalRecord);
 
       // Render Private Student Result View
+      document.getElementById("res-attempt-pill").textContent = currentStudent.attempt;
       document.getElementById("res-student-heading").textContent = `${currentStudent.studentName} (Roll No: ${currentStudent.rollNo})`;
       document.getElementById("res-paper-subheading").textContent = `${paper.title} • Submitted at ${finalRecord.timestamp}`;
       document.getElementById("res-obj-score").textContent = `${objTotal} / 60`;
@@ -1446,15 +1843,46 @@
         </div>
       `).join("");
 
-      // Model Solutions for Q.7 & Q.8
+      // Q.7 & Q.8 Review with Live Code Runner on Result Screen
       revHTML += `<h4 class="text-sm font-extrabold text-slate-900 dark:text-white pt-4">Q.7 &amp; Q.8 Your Answers vs. Model Solutions</h4>`;
-      [...(paper.q7 || []), ...(paper.q8 || [])].forEach(q => {
+      (paper.q7 || []).forEach(q => {
         const typed = subjectiveAnswersObj[q.id] || "";
         revHTML += `
           <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 space-y-2">
             <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">${escapeHTML(q.text)}</p>
-            ${typed ? `<div class="text-xs text-slate-600 dark:text-slate-300"><strong>Your Answer:</strong><pre class="mt-1 p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-x-auto whitespace-pre-wrap font-mono text-[11px]">${escapeHTML(typed)}</pre></div>` : `<p class="text-xs italic text-slate-400">Not attempted.</p>`}
-            <div class="text-xs text-emerald-800 dark:text-emerald-300"><strong>Model Answer:</strong><pre class="mt-1 p-2.5 rounded-lg bg-emerald-50/70 dark:bg-slate-950 border border-emerald-200/70 dark:border-emerald-900/50 overflow-x-auto whitespace-pre-wrap font-mono text-[11px]">${escapeHTML(q.modelAns)}</pre></div>
+            ${typed ? `<div class="text-xs text-slate-600 dark:text-slate-300"><strong>Your Answer:</strong><pre class="mt-1 p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-x-auto whitespace-pre-wrap font-sans text-xs">${escapeHTML(typed)}</pre></div>` : `<p class="text-xs italic text-slate-400">Not attempted.</p>`}
+            <div class="text-xs text-emerald-800 dark:text-emerald-300"><strong>Model Answer:</strong><pre class="mt-1 p-2.5 rounded-lg bg-emerald-50/70 dark:bg-slate-950 border border-emerald-200/70 dark:border-emerald-900/50 overflow-x-auto whitespace-pre-wrap font-sans text-xs">${escapeHTML(q.modelAns)}</pre></div>
+          </div>
+        `;
+      });
+
+      (paper.q8 || []).forEach(q => {
+        const typed = subjectiveAnswersObj[q.id] || "";
+        const hiddenId = `res-code-store-${q.id}`;
+        revHTML += `
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 space-y-2.5">
+            <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">${escapeHTML(q.text)}</p>
+            ${typed ? `
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <strong class="text-xs text-slate-700 dark:text-slate-300">Your Code:</strong>
+                  <button type="button" onclick="runCodeIntoFrame(document.getElementById('${hiddenId}').value, 'res-prev-wrap-${q.id}', 'res-prev-frame-${q.id}')"
+                    class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">
+                    ▶ Run Your Code
+                  </button>
+                </div>
+                <textarea id="${hiddenId}" class="hidden">${escapeHTML(typed)}</textarea>
+                <pre class="p-2.5 rounded-lg bg-slate-950 text-emerald-300 border border-slate-800 overflow-x-auto whitespace-pre font-mono text-[11px]">${escapeHTML(typed)}</pre>
+                <div id="res-prev-wrap-${q.id}" class="hidden rounded-xl border border-emerald-300 dark:border-emerald-800 overflow-hidden bg-white">
+                  <div class="px-3 py-1.5 bg-slate-900 text-emerald-300 flex items-center justify-between text-[11px] font-mono font-bold">
+                    <span>⚡ Live Preview</span>
+                    <button type="button" onclick="clearCodePreview('res-prev-wrap-${q.id}', 'res-prev-frame-${q.id}')" class="px-2 py-0.5 rounded bg-slate-800 text-slate-200 text-[10px]">Close ✕</button>
+                  </div>
+                  <iframe id="res-prev-frame-${q.id}" sandbox="allow-scripts allow-modals" class="w-full h-52 bg-white border-0"></iframe>
+                </div>
+              </div>
+            ` : `<p class="text-xs italic text-slate-400">Not attempted.</p>`}
+            <div class="text-xs text-emerald-800 dark:text-emerald-300"><strong>Model Answer:</strong><pre class="mt-1 p-2.5 rounded-lg bg-emerald-50/70 dark:bg-slate-950 border border-emerald-200/70 dark:border-emerald-900/50 overflow-x-auto whitespace-pre font-mono text-[11px]">${escapeHTML(q.modelAns)}</pre></div>
           </div>
         `;
       });
@@ -1490,7 +1918,7 @@
     }
 
     // =========================================================================
-    // 6. LOCAL STORAGE & GOOGLE SHEETS CLOUD SYNC
+    // 6. LOCAL STORAGE & GOOGLE SHEETS CLOUD SYNC (WITH SESSION ID & ATTEMPT)
     // =========================================================================
     function loadLocalRecords() {
       try {
@@ -1506,16 +1934,23 @@
       localStorage.setItem(LOCAL_RECORDS_KEY, JSON.stringify(records));
     }
 
+    // Match by sessionId so same sitting updates in place, while new sittings with same Roll No become new rows!
     function upsertLocalRecord(rec) {
-      const idx = records.findIndex(
-        r => String(r.rollNo).trim().toLowerCase() === String(rec.rollNo).trim().toLowerCase() &&
-             String(r.studentName).trim().toLowerCase() === String(rec.studentName).trim().toLowerCase() &&
-             String(r.paper || "") === String(rec.paper || "")
-      );
+      let idx = -1;
+      if (rec.sessionId) {
+        idx = records.findIndex(r => r.sessionId && r.sessionId === rec.sessionId);
+      } else {
+        idx = records.findIndex(
+          r => String(r.rollNo).trim().toLowerCase() === String(rec.rollNo).trim().toLowerCase() &&
+               String(r.studentName).trim().toLowerCase() === String(rec.studentName).trim().toLowerCase() &&
+               String(r.paper || "") === String(rec.paper || "") &&
+               String(r.attempt || "Attempt #1") === String(rec.attempt || "Attempt #1")
+        );
+      }
       if (idx >= 0) {
-        // Preserve existing subjectiveAnswers if the incoming update leaves it blank
         const preservedAnswers = rec.subjectiveAnswers || records[idx].subjectiveAnswers || "";
-        records[idx] = { ...records[idx], ...rec, subjectiveAnswers: preservedAnswers };
+        const preservedRubric = (rec.rubricJSON && rec.rubricJSON !== "{}") ? rec.rubricJSON : (records[idx].rubricJSON || "{}");
+        records[idx] = { ...records[idx], ...rec, subjectiveAnswers: preservedAnswers, rubricJSON: preservedRubric };
       } else {
         records.unshift(rec);
       }
@@ -1529,6 +1964,10 @@
         const subjStr = typeof rec.subjectiveAnswers === "string"
           ? rec.subjectiveAnswers
           : (rec.subjectiveAnswers ? JSON.stringify(rec.subjectiveAnswers) : "");
+        const rubricStr = typeof rec.rubricJSON === "string"
+          ? rec.rubricJSON
+          : (rec.rubricJSON ? JSON.stringify(rec.rubricJSON) : "{}");
+
         const params = new URLSearchParams({
           action: "upsert",
           Timestamp: rec.timestamp,
@@ -1541,42 +1980,43 @@
           Total: String(rec.total),
           Percentage: rec.percentage,
           Grade: rec.grade,
-          SubjectiveAnswers: subjStr
+          SubjectiveAnswers: subjStr,
+          Attempt: rec.attempt || "Attempt #1",
+          RubricJSON: rubricStr,
+          SessionID: rec.sessionId || ""
         });
-        await fetch(url, {
-          method: "POST",
-          mode: "no-cors",
-          body: params
-        });
+        await fetch(url, { method: "POST", mode: "no-cors", body: params });
       } catch (err) {
         console.warn("Sheet upsert error:", err);
       }
     }
 
-    // Dedicated marks update sync (authorized for BOTH Master Owner and Viewer)
-    async function syncMarksUpdateToSheet(rec) {
+    // Authorized for BOTH Master Owner (sujalgoat) and Viewer (764319)
+    async function syncGradeSubjectiveToSheet(rec) {
       const url = getSheetUrl();
       const activeKey = getActiveAdminKey();
       if (!url || !activeKey) return;
       try {
+        const rubricStr = typeof rec.rubricJSON === "string"
+          ? rec.rubricJSON
+          : (rec.rubricJSON ? JSON.stringify(rec.rubricJSON) : "{}");
         const params = new URLSearchParams({
-          action: "updateMarks",
+          action: "gradeSubjective",
           adminKey: activeKey,
+          SessionID: rec.sessionId || "",
           RollNo: rec.rollNo,
           StudentName: rec.studentName,
           Paper: rec.paper || "Paper 1",
+          Attempt: rec.attempt || "Attempt #1",
           Subjective: String(rec.subjective),
           Total: String(rec.total),
           Percentage: rec.percentage,
-          Grade: rec.grade
+          Grade: rec.grade,
+          RubricJSON: rubricStr
         });
-        await fetch(url, {
-          method: "POST",
-          mode: "no-cors",
-          body: params
-        });
+        await fetch(url, { method: "POST", mode: "no-cors", body: params });
       } catch (err) {
-        console.warn("Sheet marks update error:", err);
+        console.warn("Sheet gradeSubjective error:", err);
       }
     }
 
@@ -1602,7 +2042,10 @@
             total: parseFloat(r.total) || 0,
             percentage: r.percentage || "0%",
             grade: r.grade || "-",
-            subjectiveAnswers: r.subjectiveAnswers || ""
+            subjectiveAnswers: r.subjectiveAnswers || "",
+            attempt: r.attempt || "Attempt #1",
+            rubricJSON: r.rubricJSON || "{}",
+            sessionId: r.sessionId || ""
           }));
           saveLocalRecords();
           renderAdminDashboard();
@@ -1618,7 +2061,7 @@
     }
 
     // =========================================================================
-    // 7. ADMIN AUTH, DASHBOARD, GRADING (/20) & Q.7–8 EVALUATION MODAL
+    // 7. ADMIN AUTH, DASHBOARD, AUTO-SUM RUBRIC & LIVE CODE RUNNER MODAL
     // =========================================================================
     function handleAdminNavClick() {
       if (adminRole) {
@@ -1676,9 +2119,7 @@
       document.getElementById("master-cloud-panel").classList.toggle("hidden", !isMaster);
       document.getElementById("master-papers-panel").classList.toggle("hidden", !isMaster);
 
-      if (isMaster) {
-        renderAdminPapersList();
-      }
+      if (isMaster) renderAdminPapersList();
     }
 
     function populatePaperFilter() {
@@ -1726,7 +2167,7 @@
       });
 
       if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="10" class="py-8 text-center text-slate-500 text-xs">No student records yet (0).</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="11" class="py-8 text-center text-slate-500 text-xs">No student records yet (0).</td></tr>`;
         return;
       }
 
@@ -1735,12 +2176,20 @@
         const globalIndex = records.indexOf(r);
         const parsedSubj = parseSubjectiveAnswers(r.subjectiveAnswers);
         const hasAttempted = parsedSubj.attemptedCount > 0;
+        const attNum = parseAttemptNumber(r.attempt);
+        const isRepeat = attNum > 1;
 
         return `
           <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
             <td class="py-3 px-3 font-mono font-bold whitespace-nowrap">${escapeHTML(r.rollNo)}</td>
             <td class="py-3 px-3 font-semibold whitespace-nowrap">${escapeHTML(r.studentName)}</td>
             <td class="py-3 px-3 text-xs whitespace-nowrap">${escapeHTML(r.paper || "Paper 1")}</td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              ${isRepeat
+                ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800">Repeat • #${attNum}</span>`
+                : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">#${attNum}</span>`
+              }
+            </td>
             <td class="py-3 px-3 whitespace-nowrap">
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isSub ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
                 ${escapeHTML(r.status)}
@@ -1761,7 +2210,7 @@
                 <button type="button" onclick="openEvalModal(${globalIndex})"
                   class="px-2.5 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/70 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-300 text-[11px] font-bold transition inline-flex items-center gap-1.5">
                   <span>📝 View Q.7–8</span>
-                  ${hasAttempted ? `<span class="px-1.5 py-0.2 rounded-full bg-emerald-600 text-white text-[10px] font-mono">${parsedSubj.attemptedCount}</span>` : ""}
+                  ${hasAttempted ? `<span class="px-1.5 rounded-full bg-emerald-600 text-white text-[10px] font-mono">${parsedSubj.attemptedCount}</span>` : ""}
                 </button>
                 ${isMaster ? `
                   <button type="button" onclick="deleteSingleRecord(${globalIndex})"
@@ -1775,8 +2224,8 @@
       }).join("");
     }
 
-    // Allows BOTH Viewer (764319) and Master Owner (sujalgoat) to update /20 subjective marks
-    function updateSubjectiveMarks(index, rawVal, silentToast = false) {
+    // Direct quick /20 input in Admin table (for BOTH Viewer and Master Owner)
+    function updateSubjectiveMarks(index, rawVal) {
       if (!adminRole || !records[index]) return;
       const parsed = parseFloat(rawVal);
       const clamped = isNaN(parsed) ? 0 : Math.max(0, Math.min(20, Math.round(parsed * 2) / 2));
@@ -1787,27 +2236,32 @@
       rec.grade = computeGrade(rec.total);
       saveLocalRecords();
       renderAdminDashboard();
-      syncMarksUpdateToSheet(rec);
-      if (!silentToast) {
-        showToast(`Saved ${formatScore(clamped)}/20 for ${rec.studentName} (Total: ${formatScore(rec.total)}/80).`);
-      }
+      syncGradeSubjectiveToSheet(rec);
+      showToast(`Saved ${formatScore(clamped)}/20 for ${rec.studentName} (Total: ${formatScore(rec.total)}/80).`);
     }
 
-    // ==================== Q.7 & Q.8 EVALUATION MODAL LOGIC ====================
+    // ==================== AUTO-SUM RUBRIC + LIVE CODE RUNNER MODAL ====================
     function openEvalModal(index) {
       if (!adminRole || !records[index]) return;
       activeEvalIndex = index;
       evalFilterMode = "all";
       const rec = records[index];
 
+      // Load saved rubric breakdown if present
+      const savedRubric = safeParseJSON(rec.rubricJSON, {});
+      activeRubric = {
+        q7: (savedRubric && savedRubric.q7 && typeof savedRubric.q7 === "object") ? { ...savedRubric.q7 } : {},
+        q8a: (savedRubric && savedRubric.q8a && typeof savedRubric.q8a === "object") ? { ...savedRubric.q8a } : {},
+        q8b: (savedRubric && savedRubric.q8b && typeof savedRubric.q8b === "object") ? { ...savedRubric.q8b } : {}
+      };
+
       document.getElementById("eval-paper-pill").textContent = rec.paper || "Paper 1";
+      document.getElementById("eval-attempt-pill").textContent = rec.attempt || "Attempt #1";
       document.getElementById("eval-obj-pill").textContent = `Obj: ${formatScore(rec.objective)} / 60`;
       document.getElementById("eval-student-title").textContent = `${rec.studentName} (Roll No: ${rec.rollNo})`;
 
-      const input = document.getElementById("eval-marks-input");
-      input.value = formatScore(rec.subjective);
-      updateEvalLivePreview();
       renderEvalModalBody();
+      recalcRubricTotals();
 
       document.getElementById("eval-modal").classList.remove("hidden");
       document.body.classList.add("overflow-hidden");
@@ -1820,31 +2274,116 @@
     }
 
     function handleEvalBackdropClick(e) {
-      if (e.target && e.target.id === "eval-modal") {
-        closeEvalModal();
-      }
+      if (e.target && e.target.id === "eval-modal") closeEvalModal();
     }
 
     function setEvalFilterMode(mode) {
       evalFilterMode = mode;
       renderEvalModalBody();
+      recalcRubricTotals();
     }
 
-    function updateEvalLivePreview() {
+    function onRubricInput(bucket, qid, maxMark, rawVal) {
+      const parsed = parseFloat(rawVal);
+      const val = isNaN(parsed) ? 0 : Math.max(0, Math.min(maxMark, Math.round(parsed * 2) / 2));
+      if (val > 0) {
+        activeRubric[bucket][qid] = val;
+      } else {
+        delete activeRubric[bucket][qid];
+      }
+      recalcRubricTotals();
+    }
+
+    // MSBSHSE Auto-Sum Logic: Q.7 Best 5 (/10) + Q.8A Best 1 (/5) + Q.8B Best 1 (/5) = /20
+    function computeRubricSummary() {
+      const q7Entries = Object.entries(activeRubric.q7)
+        .map(([id, score]) => ({ id, score: Number(score) || 0 }))
+        .filter(x => x.score > 0)
+        .sort((a, b) => b.score - a.score);
+      const q7Top5 = q7Entries.slice(0, 5);
+      const q7CountedIds = new Set(q7Top5.map(x => x.id));
+      const q7Sum = Math.min(10, Number(q7Top5.reduce((s, x) => s + x.score, 0).toFixed(1)));
+
+      const q8aEntries = Object.entries(activeRubric.q8a)
+        .map(([id, score]) => ({ id, score: Number(score) || 0 }))
+        .filter(x => x.score > 0)
+        .sort((a, b) => b.score - a.score);
+      const q8aTop1 = q8aEntries.slice(0, 1);
+      const q8aCountedIds = new Set(q8aTop1.map(x => x.id));
+      const q8aSum = Math.min(5, Number((q8aTop1[0]?.score || 0).toFixed(1)));
+
+      const q8bEntries = Object.entries(activeRubric.q8b)
+        .map(([id, score]) => ({ id, score: Number(score) || 0 }))
+        .filter(x => x.score > 0)
+        .sort((a, b) => b.score - a.score);
+      const q8bTop1 = q8bEntries.slice(0, 1);
+      const q8bCountedIds = new Set(q8bTop1.map(x => x.id));
+      const q8bSum = Math.min(5, Number((q8bTop1[0]?.score || 0).toFixed(1)));
+
+      const totalSubj = Math.min(20, Number((q7Sum + q8aSum + q8bSum).toFixed(1)));
+      return {
+        q7Sum, q8aSum, q8bSum, totalSubj,
+        q7CountedIds, q8aCountedIds, q8bCountedIds,
+        q7ScoredCount: q7Entries.length
+      };
+    }
+
+    function recalcRubricTotals() {
       if (activeEvalIndex < 0 || !records[activeEvalIndex]) return;
       const rec = records[activeEvalIndex];
-      const raw = parseFloat(document.getElementById("eval-marks-input").value);
-      const subj = isNaN(raw) ? 0 : Math.max(0, Math.min(20, raw));
-      const newTotal = Number(((parseFloat(rec.objective) || 0) + subj).toFixed(1));
+      const summary = computeRubricSummary();
+
+      document.getElementById("rubric-pill-q7").textContent = `Q.7 (Best 5): ${formatScore(summary.q7Sum)} / 10`;
+      document.getElementById("rubric-pill-q8a").textContent = `Q.8A (Best 1): ${formatScore(summary.q8aSum)} / 5`;
+      document.getElementById("rubric-pill-q8b").textContent = `Q.8B (Best 1): ${formatScore(summary.q8bSum)} / 5`;
+
+      document.getElementById("eval-rubric-formula").textContent =
+        `Q.7 (${formatScore(summary.q7Sum)}/10) + Q.8A (${formatScore(summary.q8aSum)}/5) + Q.8B (${formatScore(summary.q8bSum)}/5) = Total Subjective: ${formatScore(summary.totalSubj)} / 20`;
+
+      const newTotal = Number(((parseFloat(rec.objective) || 0) + summary.totalSubj).toFixed(1));
       const newPct = ((newTotal / 80) * 100).toFixed(1) + "%";
       const newGrade = computeGrade(newTotal);
-      document.getElementById("eval-live-total").textContent = `${formatScore(newTotal)} / 80 (${newPct} • ${newGrade})`;
+      document.getElementById("eval-live-total").textContent = `Final Score: ${formatScore(newTotal)} / 80 (${newPct} • ${newGrade})`;
+
+      // Visually indicate which Q.7 / Q.8 questions count toward Best-5 / Best-1
+      document.querySelectorAll("[data-rubric-badge]").forEach(el => {
+        const bucket = el.getAttribute("data-bucket");
+        const qid = el.getAttribute("data-qid");
+        const val = Number(activeRubric[bucket]?.[qid]) || 0;
+        if (val <= 0) {
+          el.classList.add("hidden");
+          return;
+        }
+        el.classList.remove("hidden");
+        const counted =
+          (bucket === "q7" && summary.q7CountedIds.has(qid)) ||
+          (bucket === "q8a" && summary.q8aCountedIds.has(qid)) ||
+          (bucket === "q8b" && summary.q8bCountedIds.has(qid));
+
+        if (counted) {
+          el.textContent = bucket === "q7" ? "✓ Counts (Best 5)" : "✓ Counts (Best 1)";
+          el.className = "px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-[10px] font-extrabold";
+        } else {
+          el.textContent = "Extra (Not Counted)";
+          el.className = "px-2 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-[10px] font-bold";
+        }
+      });
     }
 
-    function saveEvalModalMarks() {
+    function saveEvalModalRubric() {
       if (activeEvalIndex < 0 || !records[activeEvalIndex]) return;
-      const raw = document.getElementById("eval-marks-input").value;
-      updateSubjectiveMarks(activeEvalIndex, raw, false);
+      const rec = records[activeEvalIndex];
+      const summary = computeRubricSummary();
+      rec.subjective = summary.totalSubj;
+      rec.total = Number(((parseFloat(rec.objective) || 0) + summary.totalSubj).toFixed(1));
+      rec.percentage = ((rec.total / 80) * 100).toFixed(1) + "%";
+      rec.grade = computeGrade(rec.total);
+      rec.rubricJSON = JSON.stringify(activeRubric);
+
+      saveLocalRecords();
+      renderAdminDashboard();
+      syncGradeSubjectiveToSheet(rec);
+      showToast(`Saved rubric (${formatScore(summary.totalSubj)}/20) for ${rec.studentName} • Total: ${formatScore(rec.total)}/80`);
       closeEvalModal();
     }
 
@@ -1856,20 +2395,19 @@
 
       const q7List = paper.q7 || [];
       const q8List = paper.q8 || [];
+      const q8aList = q8List.filter((q, idx) => q.group === "A" || (!q.group && idx < 2));
+      const q8bList = q8List.filter((q, idx) => q.group === "B" || (!q.group && idx >= 2));
       const totalQuestions = q7List.length + q8List.length;
 
-      // Count attempted questions across this paper's Q.7 & Q.8
       let attemptedCount = 0;
       [...q7List, ...q8List].forEach(q => {
         if (String(parsed.answers[q.id] || "").trim().length > 0) attemptedCount++;
       });
 
-      // Update filter toggle buttons & counter
       const btnAll = document.getElementById("eval-filter-all");
       const btnAtt = document.getElementById("eval-filter-attempted");
-      btnAll.textContent = `Show All Questions (${totalQuestions})`;
+      btnAll.textContent = `Show All (${totalQuestions})`;
       btnAtt.textContent = `Attempted Only (${attemptedCount})`;
-      document.getElementById("eval-attempt-summary").textContent = `${attemptedCount} of ${totalQuestions} answered`;
 
       const activeBtnCls = "px-3 py-1.5 rounded-lg text-xs font-bold transition bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm";
       const inactiveBtnCls = "px-3 py-1.5 rounded-lg text-xs font-bold transition text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white";
@@ -1879,44 +2417,81 @@
       const body = document.getElementById("eval-modal-body");
       let html = "";
 
-      // Notice if this is an older record submitted before Q.7–8 answer capture was enabled
       if (!parsed.hasData) {
         html += `
           <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
-            <strong>No saved Q.7–8 text found for this record:</strong> This student either joined without submitting yet, or submitted before Q.7–8 answer capture was enabled. You can still review the paper's model answers below and enter their marks out of 20 in the footer.
+            <strong>No saved Q.7–8 text found for this record:</strong> This student either hasn't submitted yet, or submitted before Q.7–8 capture was enabled. You can still enter rubric marks below.
           </div>
         `;
       }
 
-      // Helper to build a question evaluation card
-      const renderCard = (q, isCode) => {
+      const renderEvalCard = (q, bucket, maxMark, isCode) => {
         const studentText = String(parsed.answers[q.id] || "").trim();
         const isAttempted = studentText.length > 0;
         if (evalFilterMode === "attempted" && !isAttempted) return "";
 
+        const currentScore = activeRubric[bucket]?.[q.id] ?? "";
+        const hiddenStoreId = `eval-code-store-${q.id}`;
+        const prevWrapId = `eval-prev-wrap-${q.id}`;
+        const prevFrameId = `eval-prev-frame-${q.id}`;
+
         return `
           <div class="p-4 rounded-xl border ${isAttempted ? "border-emerald-200 dark:border-emerald-900/70 bg-white dark:bg-slate-900" : "border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50"} space-y-3">
-            <div class="flex items-start justify-between gap-2">
-              <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">${escapeHTML(q.text)}</p>
-              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase shrink-0 ${
-                isAttempted
-                  ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300"
-                  : "bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
-              }">
-                ${isAttempted ? "Attempted" : "Blank / Not Attempted"}
-              </span>
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5">
+              <div class="space-y-1 min-w-0">
+                <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">${escapeHTML(q.text)}</p>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${
+                    isAttempted
+                      ? "bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300"
+                      : "bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400"
+                  }">
+                    ${isAttempted ? "Attempted" : "Blank"}
+                  </span>
+                  <span data-rubric-badge="1" data-bucket="${bucket}" data-qid="${escapeHTML(q.id)}" class="hidden"></span>
+                </div>
+              </div>
+
+              <!-- Per-Question Rubric Mark Input -->
+              <div class="flex items-center gap-1.5 shrink-0 bg-slate-50 dark:bg-slate-800 px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 self-start">
+                <span class="text-[11px] font-bold text-slate-600 dark:text-slate-300">Marks:</span>
+                <input type="number" min="0" max="${maxMark}" step="0.5" value="${currentScore}" placeholder="0"
+                  oninput="onRubricInput('${bucket}', '${escapeHTML(q.id)}', ${maxMark}, this.value)"
+                  class="w-16 px-2 py-1 rounded-lg border border-emerald-500/60 bg-white dark:bg-slate-900 text-slate-900 dark:text-white font-mono text-xs font-extrabold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+                <span class="text-[11px] font-mono font-bold text-slate-500">/ ${maxMark}</span>
+              </div>
             </div>
 
-            <div>
-              <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Student's Written Answer</p>
+            <!-- Student Written Answer / Code + Teacher Live Code Runner -->
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Student's Written Answer</p>
+                ${isCode && isAttempted ? `
+                  <button type="button" onclick="runCodeIntoFrame(document.getElementById('${hiddenStoreId}').value, '${prevWrapId}', '${prevFrameId}')"
+                    class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold shadow-sm transition flex items-center gap-1">
+                    <span>▶</span>
+                    <span>Run Student Code</span>
+                  </button>
+                ` : ""}
+              </div>
+
               ${isAttempted
                 ? (isCode
-                    ? `<pre class="p-3 rounded-xl bg-slate-950 text-emerald-300 font-mono text-xs overflow-x-auto whitespace-pre leading-relaxed border border-slate-800">${escapeHTML(studentText)}</pre>`
+                    ? `<textarea id="${hiddenStoreId}" class="hidden">${escapeHTML(studentText)}</textarea>
+                       <pre class="p-3 rounded-xl bg-slate-950 text-emerald-300 font-mono text-xs overflow-x-auto whitespace-pre leading-relaxed border border-slate-800">${escapeHTML(studentText)}</pre>
+                       <div id="${prevWrapId}" class="hidden rounded-xl border border-emerald-300 dark:border-emerald-800 overflow-hidden bg-white shadow-sm">
+                         <div class="px-3 py-1.5 bg-slate-900 text-emerald-300 flex items-center justify-between text-[11px] font-mono font-bold">
+                           <span>⚡ Teacher Sandboxed Code Preview</span>
+                           <button type="button" onclick="clearCodePreview('${prevWrapId}', '${prevFrameId}')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px]">Close Preview ✕</button>
+                         </div>
+                         <iframe id="${prevFrameId}" sandbox="allow-scripts allow-modals" class="w-full h-56 bg-white border-0"></iframe>
+                       </div>`
                     : `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm text-slate-800 dark:text-slate-100 whitespace-pre-wrap leading-relaxed">${escapeHTML(studentText)}</div>`)
                 : `<div class="p-3 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-xs italic text-slate-400">No response entered by student.</div>`
               }
             </div>
 
+            <!-- Collapsible Verified Model Answer -->
             <details class="rounded-xl border border-emerald-200/80 dark:border-emerald-900/60 bg-emerald-50/50 dark:bg-emerald-950/20 overflow-hidden">
               <summary class="px-3.5 py-2 cursor-pointer text-xs font-bold text-emerald-800 dark:text-emerald-300 select-none hover:bg-emerald-100/50 dark:hover:bg-emerald-950/40">
                 ✓ Show Verified Model Answer
@@ -1929,10 +2504,11 @@
         `;
       };
 
-      const q7Cards = q7List.map(q => renderCard(q, false)).join("");
-      const q8Cards = q8List.map(q => renderCard(q, true)).join("");
+      const q7Cards = q7List.map(q => renderEvalCard(q, "q7", 2, false)).join("");
+      const q8aCards = q8aList.map(q => renderEvalCard(q, "q8a", 5, true)).join("");
+      const q8bCards = q8bList.map(q => renderEvalCard(q, "q8b", 5, true)).join("");
 
-      if (evalFilterMode === "attempted" && !q7Cards && !q8Cards) {
+      if (evalFilterMode === "attempted" && !q7Cards && !q8aCards && !q8bCards) {
         html += `
           <div class="py-10 text-center space-y-2">
             <p class="text-sm font-bold text-slate-600 dark:text-slate-300">No Q.7 or Q.8 answers were typed by this student.</p>
@@ -1945,20 +2521,30 @@
         if (q7Cards) {
           html += `
             <div class="space-y-3">
-              <div class="flex items-center justify-between">
-                <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Q.7 — Answer in Brief (Any 5 • 10 Marks)</h4>
-              </div>
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                Q.7 — Answer in Brief (0–2 Marks each • Auto-Sums BEST 5 up to 10 Marks)
+              </h4>
               ${q7Cards}
             </div>
           `;
         }
-        if (q8Cards) {
+        if (q8aCards) {
           html += `
             <div class="space-y-3 pt-2">
-              <div class="flex items-center justify-between">
-                <h4 class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Q.8 — HTML5 &amp; JavaScript Coding Programs (Any 1 A + Any 1 B • 10 Marks)</h4>
-              </div>
-              ${q8Cards}
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-blue-700 dark:text-blue-400">
+                Q.8 (A) — HTML5 + CSS Programs (0–5 Marks each • Auto-Sums BEST 1 up to 5 Marks)
+              </h4>
+              ${q8aCards}
+            </div>
+          `;
+        }
+        if (q8bCards) {
+          html += `
+            <div class="space-y-3 pt-2">
+              <h4 class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 dark:text-indigo-400">
+                Q.8 (B) — Event-Driven JavaScript Programs (0–5 Marks each • Auto-Sums BEST 1 up to 5 Marks)
+              </h4>
+              ${q8bCards}
             </div>
           `;
         }
@@ -1981,16 +2567,18 @@
           const params = new URLSearchParams({
             action: "deleteRow",
             adminKey: MASTER_ADMIN_KEY,
+            SessionID: target.sessionId || "",
             RollNo: target.rollNo,
             StudentName: target.studentName,
-            Paper: target.paper || "Paper 1"
+            Paper: target.paper || "Paper 1",
+            Attempt: target.attempt || "Attempt #1"
           });
           await fetch(url, { method: "POST", mode: "no-cors", body: params });
         } catch (err) {
           console.warn("Delete sync error:", err);
         }
       }
-      showToast(`Removed ${target.studentName}.`);
+      showToast(`Removed ${target.studentName} (${target.attempt || "Attempt #1"}).`);
     }
 
     function confirmClearAllData() {
@@ -1998,7 +2586,8 @@
       openConfirmModal(
         "Clear All Data & Reset to 0?",
         "This will erase all student records, reset Total Joined, Submitted, Average Score, and Highest Score back to 0 on this page, and clear rows 2 onward in your Google Sheet so new students start fresh.",
-        executeClearAllData
+        executeClearAllData,
+        "Yes, Clear Everything"
       );
     }
 
@@ -2014,11 +2603,7 @@
             action: "wipeAll",
             adminKey: MASTER_ADMIN_KEY
           });
-          await fetch(url, {
-            method: "POST",
-            mode: "no-cors",
-            body: params
-          });
+          await fetch(url, { method: "POST", mode: "no-cors", body: params });
         } catch (err) {
           console.warn("Cloud wipe error:", err);
         }
@@ -2067,7 +2652,7 @@
         populatePaperFilter();
         renderAdminPapersList();
         showToast(`Added "${obj.title}" locally!`);
-      } catch (err) {
+      } catch {
         showToast("Invalid JSON format. Please check brackets and quotes.");
       }
     }
@@ -2107,16 +2692,16 @@
       }
     }
 
-    // Includes realistic sample Q.7 & Q.8 answers so the user can test "View Q.7–8" and /20 grading immediately
     function sendTestRow() {
       const sampleSubj = {
         p1_q7_1: "1. SSL Enabled: Checks whether an SSL certificate is active to encrypt data between browser and server.\n2. HTTPS Redirect: Verifies that all HTTP requests automatically redirect to HTTPS.",
         p1_q7_2: "SEO (Search Engine Optimization) improves organic search engine ranking. SEM (Search Engine Marketing) includes paid search ads along with SEO.",
         p1_q7_4: "5G is the fifth generation of mobile wireless networks offering ultra-fast speeds and low latency. LTE stands for Long Term Evolution.",
-        p1_q8_1: "<!DOCTYPE html>\n<html>\n<head><title>Flowers & Fruits</title></head>\n<body>\n  <ul><li>Rose</li><li>Lotus</li><li>Lily</li><li>Jasmine</li><li>Sunflower</li></ul>\n  <ol><li>Mango</li><li>Apple</li><li>Banana</li><li>Orange</li><li>Grapes</li></ol>\n</body>\n</html>",
-        p1_q8_4: "<!DOCTYPE html>\n<html>\n<head>\n<script>\nfunction showTable() {\n  for (var i = 1; i <= 10; i++) {\n    document.write('7 x ' + i + ' = ' + (7 * i) + '<br>');\n  }\n}\n<\/script>\n</head>\n<body>\n  <input type=\"button\" value=\"Table of 7\" onclick=\"showTable()\">\n</body>\n</html>"
+        p1_q8_1: "<!DOCTYPE html>\n<html>\n<head><title>Flowers & Fruits</title></head>\n<body>\n  <h3>5 Flowers</h3>\n  <ul><li>Rose</li><li>Lotus</li><li>Lily</li><li>Jasmine</li><li>Sunflower</li></ul>\n  <h3>5 Fruits</h3>\n  <ol><li>Mango</li><li>Apple</li><li>Banana</li><li>Orange</li><li>Grapes</li></ol>\n</body>\n</html>",
+        p1_q8_4: "<!DOCTYPE html>\n<html>\n<head>\n<script>\nfunction showTable() {\n  for (var i = 1; i <= 10; i++) {\n    document.write('7 x ' + i + ' = ' + (7 * i) + '<br>');\n  }\n}\n<\/script>\n</head>\n<body>\n  <h2>Multiplication Table of 7</h2>\n  <input type=\"button\" value=\"Show Table of 7\" onclick=\"showTable()\">\n</body>\n</html>"
       };
 
+      const attemptLabel = computeNextAttemptLabel("TEST-01", "Paper 1");
       const testRec = {
         timestamp: new Date().toLocaleString(),
         rollNo: "TEST-01",
@@ -2128,17 +2713,21 @@
         total: 56,
         percentage: "70.0%",
         grade: "First Class",
-        subjectiveAnswers: JSON.stringify(sampleSubj)
+        subjectiveAnswers: JSON.stringify(sampleSubj),
+        attempt: attemptLabel,
+        rubricJSON: "{}",
+        sessionId: generateSessionId()
       };
       upsertLocalRecord(testRec);
       syncRecordToSheet(testRec);
       renderAdminDashboard();
-      showToast("Test row with Q.7–8 answers added & synced! Tap View Q.7–8 to test grading.");
+      showToast(`Test row (${attemptLabel}) added! Tap 📝 View Q.7–8 to test Code Runner & Rubric.`);
     }
 
-    function openConfirmModal(title, message, onConfirm) {
+    function openConfirmModal(title, message, onConfirm, okLabel = "Confirm") {
       document.getElementById("confirm-title").textContent = title;
       document.getElementById("confirm-message").textContent = message;
+      document.getElementById("confirm-ok-btn").textContent = okLabel;
       pendingConfirmCallback = onConfirm;
       document.getElementById("confirm-modal").classList.remove("hidden");
     }
@@ -2149,7 +2738,7 @@
     }
 
     // =========================================================================
-    // 8. EXCEL, CSV & GOOGLE SHEETS CLIPBOARD EXPORTS
+    // 8. EXCEL, CSV & GOOGLE SHEETS CLIPBOARD EXPORTS (INCLUDES ATTEMPT COLUMN)
     // =========================================================================
     function exportExcel() {
       if (!records.length) {
@@ -2161,6 +2750,7 @@
         "Roll No": r.rollNo,
         "Student Name": r.studentName,
         "Paper": r.paper || "Paper 1",
+        "Attempt": r.attempt || "Attempt #1",
         "Status": r.status,
         "Objective (/60)": r.objective,
         "Subjective (/20)": r.subjective,
@@ -2179,10 +2769,10 @@
         showToast("No records to export.");
         return;
       }
-      const headers = ["Timestamp", "Roll No", "Student Name", "Paper", "Status", "Objective (/60)", "Subjective (/20)", "Total (/80)", "Percentage", "Grade"];
+      const headers = ["Timestamp", "Roll No", "Student Name", "Paper", "Attempt", "Status", "Objective (/60)", "Subjective (/20)", "Total (/80)", "Percentage", "Grade"];
       const lines = [headers.join(",")];
       records.forEach(r => {
-        const vals = [r.timestamp, r.rollNo, r.studentName, r.paper || "Paper 1", r.status, r.objective, r.subjective, r.total, r.percentage, r.grade]
+        const vals = [r.timestamp, r.rollNo, r.studentName, r.paper || "Paper 1", r.attempt || "Attempt #1", r.status, r.objective, r.subjective, r.total, r.percentage, r.grade]
           .map(v => `"${String(v).replace(/"/g, '""')}"`);
         lines.push(vals.join(","));
       });
@@ -2198,11 +2788,11 @@
         showToast("No records to copy.");
         return;
       }
-      const headers = ["Timestamp", "Roll No", "Student Name", "Paper", "Status", "Objective /60", "Subjective /20", "Total /80", "Percentage", "Grade"];
+      const headers = ["Timestamp", "Roll No", "Student Name", "Paper", "Attempt", "Status", "Objective /60", "Subjective /20", "Total /80", "Percentage", "Grade"];
       const lines = [headers.join("\t")];
       records.forEach(r => {
         lines.push([
-          r.timestamp, r.rollNo, r.studentName, r.paper || "Paper 1",
+          r.timestamp, r.rollNo, r.studentName, r.paper || "Paper 1", r.attempt || "Attempt #1",
           r.status, r.objective, r.subjective, r.total, r.percentage, r.grade
         ].map(v => String(v).replace(/\t|\n/g, " ")).join("\t"));
       });
@@ -2210,7 +2800,7 @@
     }
 
     // =========================================================================
-    // 9. UPDATED GOOGLE APPS SCRIPT TEMPLATE (11 COLUMNS + VIEWER/MASTER GRADING)
+    // 9. BACKWARD-COMPATIBLE GOOGLE APPS SCRIPT TEMPLATE (14 COLUMNS)
     // =========================================================================
     const APPS_SCRIPT_TEMPLATE = `const MASTER_KEY = "sujalgoat";
 const VIEWER_KEY = "764319";
@@ -2219,16 +2809,18 @@ function ensureHeaders(sheet) {
   var headers = [
     "Timestamp", "Roll No", "Student Name", "Paper", "Status",
     "Objective /60", "Subjective /20", "Total /80", "Percentage",
-    "Grade", "Subjective Answers"
+    "Grade", "Subjective Answers", "Attempt", "Rubric JSON", "Session ID"
   ];
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(headers);
     sheet.getRange(1, 1, 1, headers.length).setFontWeight("bold");
   } else {
-    // Automatically migrate existing 10-column sheet by adding Column 11 header
-    var col11 = String(sheet.getRange(1, 11).getValue() || "").trim();
-    if (!col11) {
-      sheet.getRange(1, 11).setValue("Subjective Answers").setFontWeight("bold");
+    // Non-destructive upgrade: add missing headers 11-14 without touching existing rows
+    for (var col = 11; col <= 14; col++) {
+      var val = String(sheet.getRange(1, col).getValue() || "").trim();
+      if (!val) {
+        sheet.getRange(1, col).setValue(headers[col - 1]).setFontWeight("bold");
+      }
     }
   }
 }
@@ -2251,95 +2843,141 @@ function doPost(e) {
   // 2. Delete single student row (MASTER OWNER ONLY)
   if (p.action === "deleteRow" && p.adminKey === MASTER_KEY) {
     var rows = sheet.getDataRange().getValues();
+    var reqSess = String(p.SessionID || "").trim();
     for (var i = rows.length - 1; i >= 1; i--) {
-      if (String(rows[i][1]).trim() === String(p.RollNo || "").trim() &&
-          String(rows[i][2]).trim().toLowerCase() === String(p.StudentName || "").trim().toLowerCase() &&
-          (!p.Paper || String(rows[i][3]).trim() === String(p.Paper).trim())) {
+      var matchBySess = reqSess && String(rows[i][13] || "").trim() === reqSess;
+      var matchByFields = !reqSess &&
+        String(rows[i][1]).trim() === String(p.RollNo || "").trim() &&
+        String(rows[i][2]).trim().toLowerCase() === String(p.StudentName || "").trim().toLowerCase() &&
+        (!p.Paper || String(rows[i][3]).trim() === String(p.Paper).trim()) &&
+        (!p.Attempt || String(rows[i][11] || "Attempt #1").trim() === String(p.Attempt).trim());
+      if (matchBySess || matchByFields) {
         sheet.deleteRow(i + 1);
+        break;
       }
     }
     return ContentService.createTextOutput(JSON.stringify({ ok: true, deleted: true }))
       .setMimeType(ContentService.MimeType.JSON);
   }
 
-  // 3. Update /20 Subjective Marks (BOTH MASTER OWNER AND VIEWER AUTHORIZED)
-  if (p.action === "updateMarks" && (p.adminKey === MASTER_KEY || p.adminKey === VIEWER_KEY)) {
+  // 3. Grade Subjective (/20) + Save Rubric JSON (MASTER OWNER & VIEWER AUTHORIZED)
+  if ((p.action === "gradeSubjective" || p.action === "updateMarks") &&
+      (p.adminKey === MASTER_KEY || p.adminKey === VIEWER_KEY)) {
     var allData = sheet.getDataRange().getValues();
     var targetRow = -1;
-    var reqRoll = String(p.RollNo || "").trim();
-    var reqName = String(p.StudentName || "").trim().toLowerCase();
-    var reqPaper = String(p.Paper || "").trim();
+    var gSess = String(p.SessionID || "").trim();
+    var gRoll = String(p.RollNo || "").trim();
+    var gName = String(p.StudentName || "").trim().toLowerCase();
+    var gPaper = String(p.Paper || "").trim();
+    var gAtt = String(p.Attempt || "Attempt #1").trim();
 
-    // Primary match: RollNo + StudentName + Paper
-    for (var m = allData.length - 1; m >= 1; m--) {
-      if (String(allData[m][1]).trim() === reqRoll &&
-          String(allData[m][2]).trim().toLowerCase() === reqName &&
-          String(allData[m][3]).trim() === reqPaper) {
-        targetRow = m + 1;
-        break;
-      }
-    }
-    // Fallback match: RollNo + StudentName
-    if (targetRow === -1) {
-      for (var f = allData.length - 1; f >= 1; f--) {
-        if (String(allData[f][1]).trim() === reqRoll &&
-            String(allData[f][2]).trim().toLowerCase() === reqName) {
-          targetRow = f + 1;
+    // Match by Session ID first
+    if (gSess) {
+      for (var s = allData.length - 1; s >= 1; s--) {
+        if (String(allData[s][13] || "").trim() === gSess) {
+          targetRow = s + 1;
           break;
         }
       }
     }
-
+    // Fallback match by RollNo + Name + Paper + Attempt
+    if (targetRow === -1) {
+      for (var m = allData.length - 1; m >= 1; m--) {
+        if (String(allData[m][1]).trim() === gRoll &&
+            String(allData[m][2]).trim().toLowerCase() === gName &&
+            String(allData[m][3]).trim() === gPaper &&
+            String(allData[m][11] || "Attempt #1").trim() === gAtt) {
+          targetRow = m + 1;
+          break;
+        }
+      }
+    }
     if (targetRow !== -1) {
-      // Update only Columns 7, 8, 9, 10 (Subjective, Total, Percentage, Grade) — keeps Column 11 intact
       sheet.getRange(targetRow, 7, 1, 4).setValues([[
         Number(p.Subjective) || 0,
         Number(p.Total) || 0,
         p.Percentage || "0%",
         p.Grade || "-"
       ]]);
-      return ContentService.createTextOutput(JSON.stringify({ ok: true, marksUpdated: true }))
+      if (p.RubricJSON) {
+        sheet.getRange(targetRow, 13).setValue(String(p.RubricJSON));
+      }
+      return ContentService.createTextOutput(JSON.stringify({ ok: true, graded: true }))
         .setMimeType(ContentService.MimeType.JSON);
     }
     return ContentService.createTextOutput(JSON.stringify({ ok: false, error: "Row not found" }))
       .setMimeType(ContentService.MimeType.JSON);
   }
 
-  // 4. Default / Upsert student join or exam submission (all 11 columns)
+  // 4. Default / Upsert with Duplicate Attempt Detection
+  var incomingSess = String(p.SessionID || "").trim();
+  var incomingRoll = String(p.RollNo || "").trim();
+  var incomingName = String(p.StudentName || "").trim();
+  var incomingPaper = String(p.Paper || "Paper 1").trim();
   var incomingSubjAnswers = p.SubjectiveAnswers || "";
+  var incomingRubric = p.RubricJSON || "{}";
+
+  var data = sheet.getLastRow() > 1 ? sheet.getDataRange().getValues() : [];
+  var existingRowIdx = -1;
+  var priorCountSameRollPaper = 0;
+
+  for (var j = 1; j < data.length; j++) {
+    var rowSess = String(data[j][13] || "").trim();
+    var rowRoll = String(data[j][1] || "").trim();
+    var rowPaper = String(data[j][3] || "Paper 1").trim();
+
+    if (incomingSess && rowSess === incomingSess) {
+      existingRowIdx = j + 1;
+    } else if (!incomingSess && rowRoll === incomingRoll &&
+               String(data[j][2] || "").trim().toLowerCase() === incomingName.toLowerCase() &&
+               rowPaper === incomingPaper &&
+               String(data[j][4] || "") === "Joined / In Progress") {
+      existingRowIdx = j + 1;
+    }
+
+    if (rowRoll.toLowerCase() === incomingRoll.toLowerCase() &&
+        rowPaper.toLowerCase() === incomingPaper.toLowerCase() &&
+        (!incomingSess || rowSess !== incomingSess)) {
+      priorCountSameRollPaper++;
+    }
+  }
+
+  var computedAttempt = p.Attempt || ("Attempt #" + (priorCountSameRollPaper + 1));
+  if (existingRowIdx === -1 && priorCountSameRollPaper > 0) {
+    computedAttempt = "Attempt #" + (priorCountSameRollPaper + 1);
+  }
+
   var rowData = [
     p.Timestamp || new Date().toLocaleString(),
-    p.RollNo || "",
-    p.StudentName || "",
-    p.Paper || "Paper 1",
+    incomingRoll,
+    incomingName,
+    incomingPaper,
     p.Status || "Joined / In Progress",
     Number(p.Objective) || 0,
     Number(p.Subjective) || 0,
     Number(p.Total) || 0,
     p.Percentage || "0%",
     p.Grade || "-",
-    incomingSubjAnswers
+    incomingSubjAnswers,
+    computedAttempt,
+    incomingRubric,
+    incomingSess
   ];
 
-  if (sheet.getLastRow() > 1) {
-    var data = sheet.getDataRange().getValues();
-    for (var j = data.length - 1; j >= 1; j--) {
-      if (String(data[j][1]).trim() === String(p.RollNo || "").trim() &&
-          String(data[j][2]).trim().toLowerCase() === String(p.StudentName || "").trim().toLowerCase() &&
-          String(data[j][3]).trim() === String(p.Paper || "Paper 1").trim()) {
-        // Preserve existing Column 11 answers if incoming update has none
-        if (!incomingSubjAnswers && data[j][10]) {
-          rowData[10] = String(data[j][10]);
-        }
-        sheet.getRange(j + 1, 1, 1, rowData.length).setValues([rowData]);
-        return ContentService.createTextOutput(JSON.stringify({ ok: true, updated: true }))
-          .setMimeType(ContentService.MimeType.JSON);
-      }
+  if (existingRowIdx !== -1) {
+    if (!incomingSubjAnswers && data[existingRowIdx - 1][10]) {
+      rowData[10] = String(data[existingRowIdx - 1][10]);
     }
+    if (data[existingRowIdx - 1][11]) {
+      rowData[11] = String(data[existingRowIdx - 1][11]);
+    }
+    sheet.getRange(existingRowIdx, 1, 1, rowData.length).setValues([rowData]);
+    return ContentService.createTextOutput(JSON.stringify({ ok: true, updated: true, attempt: rowData[11] }))
+      .setMimeType(ContentService.MimeType.JSON);
   }
 
   sheet.appendRow(rowData);
-  return ContentService.createTextOutput(JSON.stringify({ ok: true }))
+  return ContentService.createTextOutput(JSON.stringify({ ok: true, attempt: computedAttempt }))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -2366,7 +3004,10 @@ function doGet(e) {
       total: Number(r[7]) || 0,
       percentage: String(r[8] || "0%"),
       grade: String(r[9] || "-"),
-      subjectiveAnswers: String(r[10] || "")
+      subjectiveAnswers: String(r[10] || "{}"),
+      attempt: String(r[11] || "Attempt #1"),
+      rubricJSON: String(r[12] || "{}"),
+      sessionId: String(r[13] || "")
     });
   }
   return ContentService.createTextOutput(JSON.stringify({ ok: true, rows: rows }))
@@ -2379,7 +3020,7 @@ function doGet(e) {
     }
 
     function copyAppsScriptCode() {
-      copyTextFallback(APPS_SCRIPT_TEMPLATE, "Updated Apps Script code copied!");
+      copyTextFallback(APPS_SCRIPT_TEMPLATE, "Updated 14-column Apps Script code copied!");
     }
   </script>
 </body>
